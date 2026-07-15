@@ -6,6 +6,12 @@
     "ok": true
   },
   {
+    "url": "https://github.com/AgentWrapper/agent-orchestrator",
+    "status": 206,
+    "final": "https://github.com/AgentWrapper/agent-orchestrator",
+    "ok": true
+  },
+  {
     "url": "https://github.com/Aider-AI/aider",
     "status": 206,
     "final": "https://github.com/Aider-AI/aider",
@@ -102,9 +108,21 @@
     "ok": true
   },
   {
+    "url": "https://github.com/Zoo-Code-Org/Zoo-Code/",
+    "status": 206,
+    "final": "https://github.com/Zoo-Code-Org/Zoo-Code/",
+    "ok": true
+  },
+  {
     "url": "https://github.com/a2aproject/A2A",
     "status": 206,
     "final": "https://github.com/a2aproject/A2A",
+    "ok": true
+  },
+  {
+    "url": "https://github.com/aaif-goose/goose",
+    "status": 206,
+    "final": "https://github.com/aaif-goose/goose",
     "ok": true
   },
   {
@@ -174,6 +192,12 @@
     "ok": true
   },
   {
+    "url": "https://github.com/dbos-inc/dbos-transact-py",
+    "status": 206,
+    "final": "https://github.com/dbos-inc/dbos-transact-py",
+    "ok": true
+  },
+  {
     "url": "https://github.com/docker/mcp-gateway",
     "status": 206,
     "final": "https://github.com/docker/mcp-gateway",
@@ -198,6 +222,12 @@
     "ok": true
   },
   {
+    "url": "https://github.com/google-gemini/gemini-cli",
+    "status": 206,
+    "final": "https://github.com/google-gemini/gemini-cli",
+    "ok": true
+  },
+  {
     "url": "https://github.com/google/adk-python",
     "status": 206,
     "final": "https://github.com/google/adk-python",
@@ -207,6 +237,12 @@
     "url": "https://github.com/jayminwest/overstory",
     "status": 206,
     "final": "https://github.com/jayminwest/overstory",
+    "ok": true
+  },
+  {
+    "url": "https://github.com/jayminwest/warren",
+    "status": 206,
+    "final": "https://github.com/jayminwest/warren",
     "ok": true
   },
   {
@@ -270,6 +306,12 @@
     "ok": true
   },
   {
+    "url": "https://github.com/openai/codex",
+    "status": 206,
+    "final": "https://github.com/openai/codex",
+    "ok": true
+  },
+  {
     "url": "https://github.com/openai/openai-agents-python",
     "status": 206,
     "final": "https://github.com/openai/openai-agents-python",
@@ -285,6 +327,12 @@
     "url": "https://github.com/patoles/agent-flow",
     "status": 206,
     "final": "https://github.com/patoles/agent-flow",
+    "ok": true
+  },
+  {
+    "url": "https://github.com/restatedev/restate",
+    "status": 206,
+    "final": "https://github.com/restatedev/restate",
     "ok": true
   },
   {

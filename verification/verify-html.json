@@ -4,7 +4,7 @@
     "title": "Building the 2026 Agentic Software Factory",
     "dims": {
       "inner": 1440,
-      "body": 1440,
+      "body": 1467,
       "doc": 1440,
       "horizontalScroll": 0,
       "h1": {
@@ -22,8 +22,14 @@
     "missing_internal_anchors": [],
     "global_search_hits": 30,
     "temporal_visible_rows": 1,
-    "matrix_count": "1 of 33 projects",
-    "expanded_profiles": 33,
+    "matrix_count": "1 of 40 projects",
+    "reset_rows": 40,
+    "category_rows": 1,
+    "recommendation_rows": 8,
+    "sort_ascending": "ascending",
+    "sort_descending": "descending",
+    "sort_changed_first_row": true,
+    "expanded_profiles": 40,
     "open_after_collapse": 0,
     "errors": []
   },
@@ -32,7 +38,7 @@
     "title": "Building the 2026 Agentic Software Factory",
     "dims": {
       "inner": 390,
-      "body": 449,
+      "body": 513,
       "doc": 390,
       "horizontalScroll": 0,
       "h1": {
@@ -50,8 +56,14 @@
     "missing_internal_anchors": [],
     "global_search_hits": 30,
     "temporal_visible_rows": 1,
-    "matrix_count": "1 of 33 projects",
-    "expanded_profiles": 33,
+    "matrix_count": "1 of 40 projects",
+    "reset_rows": 40,
+    "category_rows": 1,
+    "recommendation_rows": 8,
+    "sort_ascending": "ascending",
+    "sort_descending": "descending",
+    "sort_changed_first_row": true,
+    "expanded_profiles": 40,
     "open_after_collapse": 0,
     "errors": []
   }

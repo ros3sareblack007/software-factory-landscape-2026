@@ -2,12 +2,11 @@
 
 ## Multi-agent orchestration, harness engineering, model routing, isolation, reliability, observability, and end-to-end SDLC
 
-**Research date:** 15 July 2026  
-**Prepared for:** Michail Varouchakis  
-**Evidence base:** 50 current GitHub repositories, 23 high-signal YouTube videos, official model and framework documentation, release metadata, and three independent research workstreams  
-**Status labels:** **Verified** = official docs/repository/release directly inspected; **Claimed** = project/vendor self-description; **Observed** = directly visible in an inspected demo or artifact; **Recommended** = synthesis in this report.
+**Research date:** 15 July 2026<br>
+**Prepared for:** Michail Varouchakis<br>
+**Evidence base:** 57 GitHub repositories in a dated snapshot—including archived, shut-down, sunsetting, and unmaintained historical references—23 high-signal YouTube videos, official model and framework documentation, release metadata, and independent research/audit workstreams<br>**Status labels:** **Verified** = official docs/repository/release directly inspected; **Claimed** = project/vendor self-description; **Observed** = directly visible in an inspected demo or artifact; **Recommended** = synthesis in this report.
 
-> **Executive verdict:** Build a thin, event-sourced control plane around strong coding-agent workers. Do not build a giant “agent framework.” The durable product is the work/evidence/policy system; models and worker harnesses should remain replaceable.
+> **Executive verdict:** Build a thin, transactional control plane with normalized current-state tables, an immutable transition journal, transactional outbox/inbox, and replaceable coding-agent workers. Do not build a giant “agent framework.” The durable product is the work/evidence/policy system; models and worker harnesses should remain replaceable.
 
 ## The recommended shape
 
@@ -15,7 +14,7 @@ A best-in-class 2026 software factory should combine four things that many proje
 
 1. **A deterministic control plane** owns work-item state, leases, retries, approvals, budgets, policies, idempotency, and audit history.
 2. **Agentic workers** own bounded reasoning tasks: investigate, plan, implement, review, test, and diagnose. They never become the source of truth for workflow state.
-3. **An isolated execution plane** gives every implementation attempt its own branch/worktree and ephemeral sandbox, with explicit secrets, egress, CPU, memory, time, and artifact rules.
+3. **An isolated execution plane** gives every implementation attempt its own create-only branch, isolated checkout, and ephemeral sandbox, with explicit credentials, egress, CPU, memory, time, and artifact rules.
 4. **An evidence plane** records traces, model calls, context manifests, commands, diffs, tests, policy decisions, review findings, deployment signals, and costs as one proof bundle.
 
 This is the shared center of gravity across the most useful 2026 references:
@@ -32,13 +31,13 @@ This is the shared center of gravity across the most useful 2026 references:
 The minimal v1 is intentionally small:
 
 - one `work_items` table;
-- one append-only `events` table;
+- one immutable transition-journal `events` table beside canonical current-state tables;
 - one `attempts` table with lease fencing;
 - one `artifacts`/`evidence` table;
 - one policy-based model router;
 - one coding-agent adapter;
-- git worktree plus container isolation;
-- a planner → implementer → verifier sequence;
+- host worktrees for trusted local runners, or sandbox-local clones/Git bundles with isolated `.git` metadata for untrusted execution;
+- a planner → implementer → independently leased trusted verifier sequence;
 - GitHub PR/Checks integration;
 - OpenTelemetry spans and a simple operator UI;
 - human approval before merge and deployment.
@@ -50,7 +49,7 @@ Do **not** start with a visual DAG builder, marketplace, self-learning router, v
 1. **Artifacts over conversation.** Plans, acceptance contracts, diffs, tests, and decisions are durable artifacts; chat is transient execution detail.
 2. **One source of workflow truth.** The control-plane database—not the model transcript, tmux pane, task board, or GitHub label—owns state.
 3. **Serial by default, parallel by proof.** Parallelize only work packages with explicit independence, file ownership, and merge contracts.
-4. **One attempt, one branch, one worktree, one sandbox.** Never let concurrent workers share a mutable checkout.
+4. **One attempt, one branch, one isolated checkout, one sandbox.** Never let concurrent workers share mutable checkout paths or writable Git metadata; use host worktrees only for trusted runners.
 5. **Validation contracts before implementation.** Every task must define what evidence will count as done.
 6. **Model routing is policy first.** Use deterministic role/complexity/risk/budget rules; let learned routing come later.
 7. **Context is a manifest, not a dump.** Every run receives an explicit budgeted set of files, summaries, constraints, and prior artifacts.
@@ -95,6 +94,8 @@ Implication: the factory should expose a small number of powerful, composable to
 ### 3. Long-horizon work is credible enough to design for—but not to trust blindly
 
 Anthropic reports that [Claude Fable 5](https://www.anthropic.com/news/claude-fable-5-mythos-5) can remain focused across millions of tokens, improve through persistent file-based notes, and handle longer autonomous tasks than prior Claude models. Its official launch video says it can stay with complex tasks for days. **Claimed in official release materials.**
+
+**Operational constraint:** Anthropic states that Fable 5 classifiers can route classified requests to Claude Opus 4.8, with users informed when fallback occurs. Anthropic also requires 30-day retention for Mythos-class traffic on first- and third-party surfaces. A factory must record the effective served model and fallback indicator—not only the requested route—and must reject Fable/Mythos routes when the mandatory retention regime conflicts with data policy. **Verified official policy; provider behavior remains subject to change.**
 
 This justifies:
 
@@ -189,11 +190,13 @@ The phrase “multi-agent framework” hides several distinct products. Choosing
 
 These are interactive or programmatic agents that inspect and change repositories:
 
-- [Claude Code / Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python)
-- [OpenAI Codex and OpenAI Agents SDK](https://github.com/openai/openai-agents-python)
+- [Claude Code](https://github.com/anthropics/claude-code) and [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python)
+- [OpenAI Codex CLI](https://github.com/openai/codex)
+- [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+- [goose](https://github.com/aaif-goose/goose)
 - [OpenCode](https://github.com/anomalyco/opencode)
 - [Cline](https://github.com/cline/cline)
-- [Roo Code](https://github.com/RooCodeInc/Roo-Code)
+- [Roo Code](https://github.com/RooCodeInc/Roo-Code) — shut down; historical reference only; README points to [ZooCode](https://github.com/Zoo-Code-Org/Zoo-Code/) and Cline
 - [Aider](https://github.com/Aider-AI/aider)
 - [Continue](https://github.com/continuedev/continue)
 - [SWE-agent](https://github.com/SWE-agent/SWE-agent) and [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent)
@@ -223,9 +226,11 @@ These coordinate multiple coding sessions or add durable workflow around a codin
 
 - [Oh My Codex](https://github.com/Yeachan-Heo/oh-my-codex)
 - [Oh My Claude Code](https://github.com/Yeachan-Heo/oh-my-claudecode)
-- [Vibe Kanban](https://github.com/BloopAI/vibe-kanban)
+- [Vibe Kanban](https://github.com/BloopAI/vibe-kanban) — sunsetting; historical work-board/workspace reference only
 - [OpenHands Agent Canvas](https://github.com/OpenHands/OpenHands)
-- [Overstory](https://github.com/jayminwest/overstory)
+- [Warren](https://github.com/jayminwest/warren) — current self-hostable successor direction for ephemeral sandboxed coding-agent runs; capabilities claimed from project documentation
+- [Agent Orchestrator](https://github.com/AgentWrapper/agent-orchestrator) — local control layer with isolated worktrees and CI/review/merge-conflict feedback loops; capabilities claimed from project documentation
+- [Overstory](https://github.com/jayminwest/overstory) — archived predecessor; do not newly adopt
 - [agent-flow](https://github.com/patoles/agent-flow)
 - [Shannon](https://github.com/Kocoro-lab/Shannon)
 - [Edict](https://github.com/cft0808/edict)
@@ -242,14 +247,15 @@ These contain practical ideas—worktrees, durable ledgers, HUDs, team fan-out, 
 
 The modern design trend is away from simulated organizations and toward **work items, isolated executions, validation contracts, and evidence**.
 
-## Layer 5 — Durable workflow infrastructure
+## Layer 5 — Durable workflow and execution infrastructure
 
-- [Temporal](https://github.com/temporalio/sdk-python)
-- [Prefect](https://github.com/PrefectHQ/prefect)
-- [Dagster](https://github.com/dagster-io/dagster)
-- Kubernetes Jobs/Argo-style execution where cloud-native infrastructure already exists
+Separate crash-replay durable execution from data orchestration and job scheduling:
 
-Temporal’s Python SDK describes distributed, durable, highly available execution for long-running business logic and now advertises an OpenAI Agents SDK integration. **Verified.** Use a durable engine when jobs survive process/node restarts, wait on humans or external systems, or make side effects across services. Do not introduce it merely to run a three-step local loop.
+- **Durable execution:** [Temporal](https://github.com/temporalio/sdk-python), [Restate](https://github.com/restatedev/restate), and [DBOS](https://github.com/dbos-inc/dbos-transact-py)
+- **Data orchestration:** [Prefect](https://github.com/PrefectHQ/prefect) and [Dagster](https://github.com/dagster-io/dagster)
+- **Job scheduling/execution:** Kubernetes Jobs and Argo-style systems where cloud-native infrastructure already exists
+
+Temporal provides a separate durable service and replay model. Restate combines durable execution, communication, stateful entities, timers, and OpenTelemetry. DBOS provides Postgres-backed durable workflows and queues without a separate orchestrator service. Use any of them only when jobs must survive process/node restarts, wait on humans or external systems, or coordinate side effects across services; do not introduce one merely to run a three-step local loop. **Capabilities claimed in official project documentation; evaluate semantics against the factory’s side-effect and recovery contracts.**
 
 ## Layer 6 — Sandbox and workspace infrastructure
 
@@ -257,9 +263,9 @@ Temporal’s Python SDK describes distributed, durable, highly available executi
 - [Daytona](https://github.com/daytonaio/daytona): rich sandbox concepts, snapshots, audit logs, egress/network controls, and OTel; however its public repository states that core development moved private and the repository became unmaintained in June 2026.
 - [Firecracker](https://github.com/firecracker-microvm/firecracker): microVM primitive; excellent substrate, poor v1 DIY choice.
 - Docker/Podman/Kubernetes Jobs: pragmatic defaults when tenant and threat model allow.
-- Git worktrees: code-level concurrency boundary; not a security boundary.
+- Git worktrees: a trusted-runner concurrency optimization, not a security boundary; ordinary worktrees share the repository’s common mutable Git metadata.
 
-A production factory usually needs both **worktree isolation** and **runtime isolation**.
+A production factory needs both **workspace isolation** and **runtime isolation**. Untrusted sandboxes should receive a sandbox-local clone/Git bundle with isolated `.git` metadata or use a host-side Git broker rather than mounting the shared common Git directory writable.
 
 ## Layer 7 — Observability, evaluation, protocols, and policy
 
@@ -351,7 +357,7 @@ Protocols and observability products are adapters, not the business state machin
 
 **Borrow:** prompt/model/version traces, datasets from real failures, experiments, evaluations, and vendor-neutral instrumentation. Phoenix’s OTel/OpenInference posture is especially attractive when the factory already standardizes on OpenTelemetry; Langfuse provides a strong integrated prompt/dataset/eval product.
 
-**Do not copy blindly:** neither replaces an immutable audit event ledger for leases, policies, approvals, Git commits, deployments, or external effects.
+**Do not copy blindly:** neither replaces canonical lifecycle state plus an immutable transition journal for leases, policies, approvals, Git commits, deployments, or external effects.
 
 ## 14. E2B / Firecracker / Daytona concepts — execution-plane boundaries
 
@@ -371,7 +377,7 @@ Protocols and observability products are adapters, not the business state machin
 
 ## Architecture thesis
 
-Build a **modular monolith control plane** first, plus separately scalable workers and sandboxes. Use an append-only event ledger for audit, a relational projection for queries, object storage for large artifacts, OpenTelemetry for execution traces, and GitHub as the code-review surface. Split services only when load, security, or ownership boundaries justify it.
+Build a **modular monolith control plane** first, plus separately scalable workers and sandboxes. Use normalized current-state tables with an immutable transition journal, transactional outbox/inbox, object storage for large artifacts, OpenTelemetry for execution traces, and GitHub as the code-review surface. Split services only when load, security, or ownership boundaries justify it.
 
 ![Recommended software-factory reference architecture](assets/reference-architecture.png)
 
@@ -390,17 +396,17 @@ Build a **modular monolith control plane** first, plus separately scalable worke
 │ Intake • triage • policy • state machine • scheduler • leases • budgets │
 │ model router • context builder • evidence acceptance • reconciliation   │
 └───────────────┬─────────────────────┬─────────────────────┬──────────────┘
-                │ work leases          │ append events       │ artifacts
+                │ work leases          │ state transitions   │ artifacts
 ┌───────────────▼──────────────┐  ┌───▼────────────────┐  ┌─▼─────────────┐
 │ Agent adapters              │  │ Postgres           │  │ Object store  │
-│ Codex • Claude • OpenHands  │  │ event log + views  │  │ logs, videos, │
-│ OpenCode • mini-SWE         │  │ approvals, costs   │  │ bundles, SBOM │
+│ Codex • Claude • OpenHands  │  │ state + journal    │  │ logs, videos, │
+│ OpenCode • mini-SWE         │  │ inbox/outbox       │  │ bundles, SBOM │
 └───────────────┬──────────────┘  └────────────────────┘  └───────────────┘
                 │ starts attempt with context manifest + acceptance contract
 ┌───────────────▼──────────────────────────────────────────────────────────┐
 │ Execution plane                                                         │
-│ one branch + one worktree + one sandbox per attempt                     │
-│ secrets broker • egress policy • CPU/RAM/time quotas • cache proxy      │
+│ one branch + isolated checkout + one sandbox per attempt                │
+│ credential/effect gateway • egress • quotas • cache proxy               │
 │ terminal/files/browser/test runners • checkpoint emitter                │
 └───────────────┬──────────────────────────────────────────────────────────┘
                 │ diff + test + review + artifact evidence
@@ -412,7 +418,7 @@ Build a **modular monolith control plane** first, plus separately scalable worke
                 │ traces / metrics / logs / outcomes
 ┌───────────────▼──────────────────────────────────────────────────────────┐
 │ Evidence and improvement plane                                          │
-│ OpenTelemetry • Phoenix/Langfuse • eval datasets • failure taxonomy     │
+│ OpenTelemetry • existing backend first • optional eval platform         │
 │ prompt/model/harness versions • cost/latency/quality analytics          │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
@@ -453,7 +459,11 @@ The control plane validates plan schema and policy before execution. A model can
 
 ### 4. Scheduler and lease manager
 
-The scheduler starts only `READY` packages whose dependencies are satisfied and whose isolation resources are available. An attempt acquires a time-bounded lease with a fencing token. Every checkpoint and effect carries that token; stale workers cannot commit state after replacement.
+The scheduler starts only `READY` packages whose dependencies are satisfied and whose isolation resources are available. An attempt acquires a time-bounded lease with a fencing token. Every checkpoint and state mutation carries that token; stale workers cannot commit state after replacement. Privileged external effects additionally require a stable logical-effect claim through the gateway; a fencing token alone cannot stop a duplicate effect at an external provider.
+
+### 4a. Credential and effect gateway
+
+A minimal Tier 1 gateway mints short-lived, audience-bound capabilities and is the only component allowed to execute merge, deployment, release, or other privileged external effects. It enforces stable cross-attempt logical-effect identity, policy, approval digest, provider idempotency, reconciliation, and independent revocation.
 
 ### 5. Model router
 
@@ -472,22 +482,20 @@ The context builder creates a signed `ContextManifest`, not a monolithic prompt.
 - secrets handles, never raw secrets;
 - tool capability list;
 - context budget and compaction rules;
-- hashes/versions for reproducibility.
+- hashes/versions for forensic lineage and replayability; they do not make stochastic provider behavior deterministic.
 
 ### 7. Agent adapter interface
 
-Every worker adapter implements the same lifecycle:
+V1 uses one in-process worker adapter with a deliberately small lifecycle:
 
 ```text
-prepare(attempt, sandbox, context_manifest)
-start() -> stream of normalized events
-intervene(message | policy_update)
-checkpoint() -> checkpoint artifact
+start(attempt, sandbox, context_manifest)
+status() -> bounded progress + native artifact references
 cancel(reason)
-collect() -> result + evidence bundle
+result() -> result + evidence references
 ```
 
-Adapter events normalize model messages, tool calls, commands, file changes, token/cost usage, progress, questions, and errors. Provider-native details remain attached but do not leak into domain state.
+Use a small stable event vocabulary for lifecycle, cost, tool/effect request, question, checkpoint, and terminal outcome. Preserve provider-native transcripts as artifacts instead of prematurely normalizing every provider event. Add a second adapter only after evaluation proves it useful.
 
 ### 8. Evidence acceptance
 
@@ -775,16 +783,16 @@ Factory’s 2026 talk calls role-specific model selection a compounding advantag
 
 # Execution isolation and workspace engineering
 
-## One attempt, one branch, one worktree, one sandbox
+## One attempt, one branch, one isolated checkout, one sandbox
 
 Use four nested boundaries:
 
 1. **Work item:** product/business objective and lifecycle.
 2. **Attempt:** one bounded execution with model, prompt, context, policy, budget, and lease.
-3. **Git workspace:** one branch and worktree pinned to a base commit.
+3. **Git workspace:** one branch and isolated checkout pinned to a base commit; host worktrees are only a trusted-runner optimization.
 4. **Runtime sandbox:** one isolated filesystem/process/network environment.
 
-A worktree prevents code collisions; it does not prevent data exfiltration, host modification, privilege abuse, or noisy-neighbor effects. A container improves process isolation; it is not always a sufficient tenant boundary. For untrusted multi-tenant execution, use a stronger managed sandbox or microVM-backed platform.
+A worktree reduces code-path collisions but normally shares common mutable Git metadata (`objects`, refs, hooks, and configuration). It does not prevent data exfiltration, host modification, privilege abuse, or noisy-neighbor effects. For untrusted execution, use a sandbox-local clone/Git bundle with isolated `.git` metadata or a host-side Git broker. A container improves process isolation; it is not always a sufficient tenant boundary. For hostile multi-tenant execution, use a stronger managed sandbox or microVM-backed platform.
 
 ## Workspace lifecycle
 
@@ -795,15 +803,15 @@ ALLOCATE → MATERIALIZE → PREPARE → RUN → CHECKPOINT* → FREEZE
 
 ### Allocate
 
-Create `attempt_id`, fencing token, branch name, worktree path, sandbox identity, quotas, egress profile, and expiration.
+Create `attempt_id`, fencing token, create-only attempt ref, isolated-checkout identity, sandbox identity, quotas, egress profile, workload identity, and expiration.
 
 ### Materialize
 
-Checkout the exact base commit, initialize submodules/LFS if allowed, mount caches read-only where possible, and verify repository hash. Do not silently run from the latest default branch after planning.
+Checkout the exact base commit in an isolated Git directory, initialize submodules/LFS if allowed, mount caches read-only where possible, disable writable shared hooks/configuration, and verify repository hash. Do not silently run from the latest default branch after planning.
 
 ### Prepare
 
-Build or restore a pinned environment image. Run repository bootstrap and a baseline health check. If baseline tests already fail, record that before agent modification and either block or issue a scoped waiver.
+Build or restore a pinned environment image. Run repository bootstrap and a baseline health check. A baseline record includes exact failing test IDs, normalized signatures, seed, image, and base commit. A waiver is scoped, expiring, and compares new failures/failure-rate changes rather than relying on a final green rerun.
 
 ### Run
 
@@ -815,7 +823,7 @@ Persist git state, working-memory artifacts, test status, compacted context, rem
 
 ### Freeze and verify
 
-Stop mutating the implementation workspace before independent verification. Ideally run verification in a fresh environment against the produced commit so hidden process state and untracked dependencies cannot help the patch pass.
+Stop mutating the implementation workspace before independent verification. Produce an immutable freeze manifest with base/result commits, tree hash, dirty/untracked status, context/contract hashes, image identity, and artifact hashes. Reject success if untracked content is not captured. Run verification as a separately leased trusted execution in a fresh environment against the exact produced commit so hidden process state and untracked dependencies cannot help the patch pass.
 
 ### Retain or destroy
 
@@ -839,13 +847,15 @@ Retain minimal evidence according to policy; destroy sandbox secrets and writabl
 - non-root user;
 - read-only base image;
 - writable workspace volume only;
+- dropped Linux capabilities, `no_new_privileges`, seccomp/AppArmor, and user namespaces where available;
+- no host PID/IPC/network namespace and no device access;
 - no host Docker socket;
 - no broad cloud metadata access;
-- default-deny egress with allowlisted package/API endpoints;
+- default-deny egress through a proxy controlling DNS, destination, protocol, method/path, and credential forwarding;
 - short-lived scoped credentials delivered through a broker;
 - repository-specific package mirror/cache;
 - CPU, memory, disk, process, and wall-time quotas;
-- stdout/stderr truncation with full output stored as an artifact if allowed;
+- stdout/stderr redaction and classification at ingestion, with quarantined full output stored only when policy allows;
 - malware/security scanning for produced binaries;
 - provenance for downloaded dependencies;
 - explicit cleanup with reconciliation for leaked resources.
@@ -912,7 +922,7 @@ The factory is reliable when these failures are detected and reconciled without 
 
 ### Idempotency
 
-Every command that can create an external effect carries an idempotency key derived from work item, attempt, action type, and target. Integrations store provider IDs and reconcile before retrying.
+Every command that can create an external effect carries a stable `logical_effect_id` derived from work package, action type, target, canonical request hash, and contract/policy version—not from `attempt_id`. It remains identical across replacement attempts. Enforce uniqueness in Postgres, route privileged effects through the control-plane effect gateway, store provider operation IDs, and reconcile ambiguous outcomes before any resend.
 
 ### Leases and fencing
 
@@ -1071,9 +1081,9 @@ A work item is `DONE` only when:
 
 # Observability, auditability, security, and governance
 
-## Two ledgers, one correlation model
+## Transition journal and execution traces, one correlation model
 
-### Operational audit ledger
+### Immutable transition journal
 
 Append immutable domain events:
 
@@ -1108,7 +1118,7 @@ Use OpenTelemetry spans for:
 - GitHub/API calls;
 - deployment step.
 
-Phoenix is built on OpenTelemetry/OpenInference and integrates with OpenAI Agents, Claude Agent SDK, LangGraph, Google ADK, CrewAI, AutoGen and others. Microsoft Agent Framework has built-in OTel. Temporal exposes metrics and OTel tracing. Langfuse provides integrated LLM traces, prompt management, datasets, experiments, and evaluations. **Verified.**
+Phoenix is built on OpenTelemetry/OpenInference and integrates with OpenAI Agents, Claude Agent SDK, LangGraph, Google ADK, CrewAI, AutoGen and others. Microsoft Agent Framework has built-in OTel. Temporal exposes metrics and OTel tracing. Langfuse provides integrated LLM traces, prompt management, datasets, experiments, and evaluations. **Verified capabilities.** For the pilot, export OpenTelemetry to the organization’s existing backend or local storage; add Phoenix/Langfuse only when model-specific datasets, experiments, or trace analysis become a measured requirement.
 
 ## Required trace attributes
 
@@ -1122,7 +1132,10 @@ factory.fencing_token
 factory.agent_adapter
 factory.agent_version
 factory.model_provider
-factory.model
+factory.requested_model
+factory.effective_model
+factory.provider_fallback
+factory.provider_retention_policy_version
 factory.reasoning_effort
 factory.route_policy_version
 factory.prompt_bundle_hash
@@ -1318,8 +1331,8 @@ Human gate: architecture or scope approval above risk/size threshold.
 
 For each ready package:
 
-- allocate branch/worktree/sandbox;
-- provide signed context manifest and acceptance contract;
+- allocate a create-only branch, isolated checkout, and sandbox;
+- provide a versioned, hashed context manifest and acceptance contract; sign only across a separately administered trust boundary;
 - run worker with bounded checkpoints;
 - let agent create temporary local scripts/tools inside sandbox;
 - capture commands, file changes, decisions, tests, and blockers;
@@ -1371,7 +1384,7 @@ The factory requests deployment through existing pipelines. It does not directly
 - rollback action;
 - change record.
 
-External effects use idempotency and reconciliation.
+External effects use stable cross-attempt logical-effect identities and provider reconciliation. Create a `ChangeSet` keyed by exact release commit, service, and environment; serialize incompatible rollouts through the existing deployment controller or release train. Observation windows enumerate overlapping changes, and rollback targets a pinned tested artifact rather than an inferred “previous deployment.”
 
 ## 9. Production verification
 
@@ -1510,7 +1523,7 @@ budget_id, started_at, ended_at, result
 id, version, objective_ref, contract_ref, instruction_refs[],
 file_refs[], artifact_refs[], tool_capabilities[],
 secret_handles[], token_budget, compaction_policy,
-created_at, hash, signature
+created_at, hash, optional_signature, key_id, audience, expires_at
 ```
 
 ### Artifact
@@ -1539,11 +1552,11 @@ policy_version, eval_version, estimated_budget
 
 ### PolicyDecision / Approval / Waiver
 
-Record subject, action, target, outcome, policy/version, actor, auth context, reason, expiry, and exact commit/evidence scope.
+Record subject, action, target, outcome, policy/version, actor, auth context, reason, expiry, and a subject digest binding base/result commits, diff, plan/contract versions, evidence hash, unresolved findings, risk, route, environment, and requested effect. Mutations use compare-and-swap; any subject change invalidates the approval.
 
 ### SandboxLease / SecretCapability / ExternalEffect
 
-These make execution and side effects auditable and reconcilable. `ExternalEffect` stores idempotency key, provider, target, request hash, provider operation ID, observed status, and compensation.
+These make execution and side effects auditable and reconcilable. `ExternalEffect` stores stable `logical_effect_id`, originating attempt, provider, target, request hash, provider operation ID, lifecycle state, observed status, and compensation. The logical identity is unique across attempts and privileged dispatch occurs only through the effect gateway.
 
 ## Work-item state machine
 
@@ -1577,8 +1590,8 @@ QUEUED → LEASED → PROVISIONING → BASELINE_CHECK → RUNNING
        → CHECKPOINTING ↔ RUNNING
        → FREEZING → VERIFYING → SUCCEEDED
 
-Any active state → RETRY_WAIT → QUEUED (new attempt/fencing token)
-Any active state → BLOCKED | FAILED | CANCELLED | EXPIRED
+Any active state → FAILED_TRANSIENT | BLOCKED | FAILED | CANCELLED | EXPIRED
+FAILED_TRANSIENT | EXPIRED → create a new QUEUED child attempt with `retry_of_attempt_id`
 ```
 
 Never reuse an expired attempt identity for a retry. Create a new attempt number and fencing token while preserving lineage.
@@ -1596,7 +1609,12 @@ Never reuse an expired attempt identity for a retry. Create a new attempt number
   "actor": {"type":"worker","id":"..."},
   "correlation_id": "...",
   "causation_id": "...",
-  "entity_version": 12,
+  "aggregate_type": "attempt",
+  "aggregate_id": "att_...",
+  "aggregate_version": 12,
+  "recorded_at": "...",
+  "producer": "control-plane",
+  "schema_version": 1,
   "policy_version": "...",
   "payload": {},
   "payload_hash": "..."
@@ -1655,9 +1673,10 @@ GET /audit/events
 
 ### Worker protocol
 
-Workers claim leases from a queue or receive them by push, then use:
+Workers authenticate with short-lived workload identity and atomically claim a lease; push delivery is only a wake-up signal, not ownership. Every mutation carries `lease_id`, fencing token, `Idempotency-Key`, expected attempt version/`If-Match`, and monotonically increasing `event_seq`. The control plane enforces `UNIQUE(attempt_id,event_seq)` and returns an acknowledged high-water mark.
 
 ```text
+POST /worker-leases:claim
 POST /attempts/{id}/heartbeat
 POST /attempts/{id}/events
 POST /attempts/{id}/checkpoints
@@ -1666,16 +1685,16 @@ POST /attempts/{id}/artifacts:commit
 POST /attempts/{id}/result
 ```
 
-Artifact upload should be two-phase: request a scoped upload URL, upload content, then commit metadata/hash. The control plane verifies hash and fencing token.
+Artifact upload sessions record expected hash, size, media type, expiry, quarantine state, and multipart checksum. The object is verified before the control plane atomically finalizes the freeze manifest, result, evidence references, and outbox event. Orphan sessions are garbage-collected after a grace period.
 
 ## Versioning and migration
 
-- schema-version every event and artifact contract;
-- use optimistic concurrency on projections;
-- preserve old event readers during migration;
+- schema-version every transition and artifact contract;
+- use optimistic concurrency on canonical current-state aggregates;
+- preserve old transition readers during migration where retained journal records require them;
 - keep prompts/policies/contracts immutable by version;
-- support replay into new projections;
-- run migration validation against production-like event samples;
+- add projection replay only when a real second projection requires it;
+- run migration validation against production-like transition samples;
 - never claim rollback for stateful migrations without a tested restore/forward-fix procedure.
 
 ## Invariants
@@ -1684,63 +1703,880 @@ Artifact upload should be two-phase: request a scoped upload URL, upload content
 2. Stale fencing tokens cannot mutate state or publish accepted evidence.
 3. Every terminal successful attempt has a result commit and evidence bundle.
 4. Every merge/deploy approval is scoped to exact commit and evidence version.
-5. Every external effect has an idempotency key and observed provider ID/status.
+5. Every external effect has one stable logical identity across attempts, a state-machine record, and observed provider ID/status.
 6. Every route decision names policy and evaluation version.
 7. Every artifact accepted as evidence has a verified hash and provenance.
-8. Work item cannot be `DONE` while required deployment/observation or reconciliation is incomplete.
+8. Work item cannot be `DONE` while required deployment/observation is incomplete; optional tracker synchronization may remain as a separately visible `SYNC_PENDING` operational condition.
 9. A model/tool trace cannot authorize an action; only a policy/approval record can.
 10. Cleanup of sandbox and secret capability is eventually reconciled even after crashes.
 
 ---
 
+# Crash-safety protocol amendments
+
+> **Normative clarification.** This section resolves protocol ambiguities identified during an adversarial architecture review. Where an earlier diagram or shorthand conflicts with this section, this section governs the recommended implementation. These are **Recommended** engineering contracts, not claims about a third-party product.
+
+## V1 source of truth: current state plus an immutable transition journal
+
+Do **not** begin with full event sourcing. Use normalized current-state tables as the authoritative query/write model, accompanied by an immutable transition journal, a transactional outbox, and transactional inboxes.
+
+Every state mutation is one database transaction:
+
+1. authenticate and authorize the caller;
+2. lock the aggregate or check its expected version;
+3. validate the requested transition;
+4. update canonical current state;
+5. append one immutable transition record;
+6. append any outbound message to the outbox;
+7. commit.
+
+The transition envelope contains `aggregate_type`, `aggregate_id`, `aggregate_version`, `event_type`, `schema_version`, `producer`, `recorded_at`, and trace identifiers. Enforce `UNIQUE(aggregate_type, aggregate_id, aggregate_version)`. Provider callbacks, webhooks, and worker events first enter an inbox table with their provider delivery ID or worker stream identity; consumers acknowledge only after the state transition commits.
+
+This provides forensic reconstruction and audit without promising arbitrary event replay. Introduce full event sourcing only after a real replay/projection requirement and invariant-replay test suite exist.
+
+## Stable logical effects across attempts
+
+An attempt-scoped idempotency key is insufficient because a replacement attempt would receive a new identity and could repeat the same merge, deployment, notification, or approval request.
+
+Define a stable `logical_effect_id` from:
+
+```text
+work package + effect type + target + canonical request hash + contract/policy version
+```
+
+It must remain stable across replacement attempts. Enforce `UNIQUE(logical_effect_id)` and use this lifecycle:
+
+```text
+INTENDED → CLAIMED → DISPATCHING → CONFIRMED
+                         ↘ UNKNOWN → RECONCILING
+CONFIRMED → COMPENSATING → COMPENSATED
+```
+
+Only a control-plane **effect gateway** may hold merge, deployment, release, or privileged notification credentials. Implementation sandboxes submit effect intents; they do not directly execute privileged effects. Before dispatch, the gateway atomically claims the effect using a valid lease/fencing token. On timeout or crash, it reconciles the provider operation ID or natural key before resending. If the provider supports native idempotency, reuse the same provider key across every attempt.
+
+## Worker lease and event protocol
+
+Workers use short-lived workload identities bound to tenant, pool, and audience. Lease allocation is atomic—for example, `SELECT … FOR UPDATE SKIP LOCKED` behind `POST /worker-leases:claim`.
+
+Every worker mutation carries:
+
+- `lease_id` and fencing token;
+- `Idempotency-Key`;
+- expected attempt version or `If-Match`;
+- a monotonically increasing worker event sequence.
+
+Enforce `UNIQUE(attempt_id, event_seq)` and return an acknowledged high-water mark. The control-plane/Postgres clock decides lease expiry; a worker may not self-certify continued validity. Terminal transitions use compare-and-swap. An expired or cancelled attempt remains terminal even if a late success arrives; late output is retained as unaccepted evidence and can never silently win a race with its replacement.
+
+Retries terminalize the old attempt as `FAILED_TRANSIENT`, `EXPIRED`, or `CANCELLED`, then create a new attempt with `retry_of_attempt_id`. Do not send the same attempt through `RETRY_WAIT → QUEUED`.
+
+## Freeze, artifact, and trusted-verification protocol
+
+Before result acceptance, produce an immutable `FreezeManifest` containing:
+
+- base commit, result commit, and tree hash;
+- dirty and untracked-file status;
+- exact context, contract, plan, and policy hashes;
+- environment image and toolchain identity;
+- expected artifact hashes, sizes, and media types.
+
+Reject success when the workspace is dirty unless every untracked output is captured as a governed artifact. Artifact upload sessions specify expected hash/size/type, expiry, checksum, quarantine status, and finalization state. Object bytes are verified before the database transaction finalizes the manifest, result, evidence references, and outbox event. Orphan uploads are garbage-collected after a grace period.
+
+`VerificationRun` and `GateRun` are separate leased entities keyed by the exact result commit, contract version, environment image, and verifier identity. Only trusted CI/verifier identities may produce deterministic-gate evidence. Worker-provided test reports remain untrusted supporting artifacts.
+
+## Git isolation and dependency resolution
+
+“One attempt, one isolated checkout, one sandbox” is the governing invariant. Ordinary Git worktrees may implement it only for trusted runners because they share the repository’s common `.git` object, ref, hook, and configuration store.
+
+- Trusted local runners may use host worktrees as a performance optimization.
+- Untrusted execution receives a sandbox-local clone or Git bundle with isolated `.git` metadata, or uses a host-side Git broker that accepts patch/tree/commit operations.
+- Push only to a create-only attempt ref using repository-scoped, short-lived credentials.
+- Prohibit writable global/system Git configuration and hooks.
+- Verify that every accepted result descends from its pinned base.
+
+A downstream package starts from a versioned `DependencyResolutionManifest` listing exact predecessor commits and artifact hashes. It uses either an explicit integration commit or immutable dependency artifacts and contract fixtures. Replacing an upstream result marks descendant resolutions stale and cancels or replans affected attempts. Fan-in creates a separately leased integration attempt that constructs and verifies one immutable merge candidate.
+
+## Webhook and synchronization contract
+
+Verify provider signatures over the raw request body before parsing. Deduplicate on provider delivery ID, not only payload hash. Store source resource ID/version, provider timestamp, and receive time. Apply updates monotonically where provider versions exist; gaps and out-of-order delivery trigger reconciliation rather than overwriting newer state. Origin markers and synchronization cursors prevent factory-to-tracker update loops.
+
+Delivery completion and integration synchronization are separate. A work item may be `DELIVERED` while an operational condition is `SYNC_PENDING`; an unrelated tracker outage must not rewrite the historical delivery outcome.
+
+## Approval, waiver, and policy binding
+
+Every approval binds an immutable subject digest containing:
+
+- base and result commits and diff hash;
+- plan and contract versions;
+- evidence-bundle hash and unresolved findings;
+- policy version, route, risk class, target environment, and requested effect.
+
+All approval/mutation APIs require `If-Match` or an expected version. A rebase, new commit, contract/evidence/waiver change, risk escalation, policy change, or expiry invalidates approval. Merge and deployment re-evaluate current deny rules and atomically verify the approval digest. Define non-waivable gates, approver groups/quorum, separation of duties, expiry, and compensating controls.
+
+Policy enforcement is fail-closed at API admission, sandbox allocation, tool invocation, artifact read, secret minting, route fallback, effect dispatch, evidence acceptance, merge, and deployment. Reclassify risk after inspecting the actual diff, dependency changes, generated artifacts, and discovered data classifications. Signed prompts describe intent; they do not grant authority.
+
+## Kill switches and credential control
+
+A minimal credential/effect broker is Tier 1. Sandbox termination, network revocation, gateway denial, and credential revocation must be executable by infrastructure identities independent of worker health. Use audience-bound tokens with very short TTLs and a deny list until expiry where immediate provider revocation is unavailable. Deployment credentials never enter implementation sandboxes. Exercise every kill switch under worker and partial-control-plane failure.
+
+## Deployment concurrency and recovery
+
+Create a `ChangeSet` keyed by exact release commit, service, and environment. Serialize incompatible rollouts through the existing deployment controller, merge queue, or release train. Define coexistence only for independently deployable or feature-flagged changes. Associate observations with a release interval and enumerate overlapping changes. Supersession explicitly cancels, extends, or transfers observation ownership. Roll back to a pinned, tested artifact—never an inferred “previous deployment.”
+
+## Reconciliation protocol
+
+Reconciliation follows:
+
+```text
+observe → persist observation/version → decide → claim repair lease → CAS → act → verify
+```
+
+Every repair has a stable idempotency key and audit record. Use grace periods and multiple missed observations before cleanup. Do not infer terminal failure from absence; query by provider operation ID. Automate only proven idempotent repairs and route ambiguous drift to an operator finding. Partition ownership so one reconciler repairs a resource at a time.
+
+## Budget and admission control
+
+Reserve budget atomically before model calls, sandbox allocation, and expensive verification. Debit actual cost against the reservation and release unused capacity. Enforce per-work-item, repository, tenant, and provider concurrency/cost ceilings. Delayed or unknown provider billing consumes a conservative reserve. Tier 1 also needs simple per-tenant/repository/user/risk-class WIP limits, fair queueing, duplicate-work collapse, priority aging, and provider circuit breakers.
+
+## Baseline, evidence, and data handling
+
+A baseline waiver records exact failing test IDs, normalized signatures, seed, environment image, and base commit. Record every rerun and apply a predefined flake policy; compare new failures and failure-rate changes, not only final exit status.
+
+Redact and classify logs at ingestion, before durable storage or telemetry export. Quarantine unscanned artifacts, encrypt by tenant/data class, restrict download URLs by audience and expiry, and secret-scan evidence before it becomes operator-visible.
+
+Context-manifest integrity provides lineage, not deterministic model reproducibility. Bind a manifest to attempt, lease, sandbox audience, base commit, policy, issue time, expiry, and key ID; snapshot mutable external inputs. Cryptographically sign only when it crosses a separately administered trust boundary—inside one authenticated deployment, a hash plus authenticated transport is sufficient.
+
+## Minimum disaster recovery before “production”
+
+Tier 1 includes Postgres point-in-time recovery, encrypted backups, versioned or replicated object storage, key-management backup procedures, defined RPO/RTO, and a successful restore drill. Restore state, transition journal, artifact references, inbox/outbox offsets, and unresolved effects together, then reconcile external systems. Do not call the pilot production-ready until restoration has succeeded.
+
+## Scope reductions for a restrained pilot
+
+- Use one in-process worker adapter with `start`, `cancel`, `status`, and `result`, plus a small stable event vocabulary. Preserve provider-native transcripts as artifacts.
+- Export OpenTelemetry to an existing organizational backend or local storage first. Add Phoenix/Langfuse only when model-specific trace analysis, datasets, or prompt experiments become measured needs.
+- Avoid full event sourcing, universal provider normalization, arbitrary replay, and mandatory cross-component signatures until their trust or scale assumptions are real.
+
+---
+
 # Reference implementation matrix
 
-**How to read this matrix.** Recommendations are architectural fit for the proposed factory, not universal quality rankings. GitHub counts and activity are a live snapshot collected on 15 July 2026; they are ecosystem context, not a score. “Borrow” means a pattern worth reimplementing behind our own contracts.
+**How to read this matrix.** Recommendations are architectural fit for the proposed factory, not universal quality rankings. GitHub counts, archive state, release metadata, and activity are verified API snapshots from 15 July 2026 and are ecosystem context, not quality scores. Unless a cell explicitly says **Verified** or cites reproduced evidence, capability, maturity, benchmark, reliability, security, and deployment statements are **Claimed** from the project’s own README/vendor documentation and were not independently exercised. “Borrow” is this report’s recommendation to reimplement a pattern behind local contracts.
 
-| Project | Category | Recommendation | Activity snapshot | Best pattern to borrow | Principal caution |
-|---|---|---|---|---|---|
-| [OpenAI Symphony](https://github.com/openai/symphony) | Software factory reference | **Study deeply** | 25,968★; pushed 2026-06-09 | Proof bundles, harness engineering, work-level control plane | Explicitly a trusted-environment preview; not a turnkey enterprise platform |
-| [Attractor](https://github.com/strongdm/attractor) | Software factory specification | **Study deeply** | 1,242★; pushed 2026-03-17 | Separate factory spec, agent-loop spec, and model-client spec | A blueprint, not production software |
-| [OpenHands / Agent Canvas](https://github.com/OpenHands/OpenHands) | Coding-agent control plane | **Adopt or study** | 80,858★; pushed 2026-07-15 | Backend abstraction, ACP compatibility, self-hosted control center | Unsandboxed mode has full filesystem access; project architecture is moving |
-| [OpenHands Software Agent SDK](https://github.com/OpenHands/software-agent-sdk) | Coding-agent SDK | **Adopt or study** | 901★; pushed 2026-07-15 | Agent Server boundary and workspace abstraction | Some operational guarantees live outside the README and require deeper validation |
-| [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) | Minimal coding-agent loop | **Use as baseline** | 5,806★; pushed 2026-07-14 | Thin loop, bash-only interface, stateless command execution | Needs an external control plane, policy layer, and SDLC integrations |
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Agent SDK | **Adopt candidate** | 27,926★; pushed 2026-07-15 | Small primitives, sandbox agent, guardrails and tracing | Durable factory control plane and Git semantics remain your responsibility |
-| [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) | Coding-agent SDK | **Adopt candidate** | 7,636★; pushed 2026-07-15 | Application hooks, permission order, in-process MCP tools | Bundled CLI is powerful; sandbox and credential boundaries must be explicit |
-| [Google ADK 2.0](https://github.com/google/adk-python) | Agent and workflow framework | **Adopt candidate** | 20,620★; pushed 2026-07-15 | Separate Agent and Workflow primitives; Task API | Framework breadth can become platform coupling if used below the necessary layer |
-| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Enterprise agent framework | **Adopt candidate** | 12,132★; pushed 2026-07-15 | OTel-first operations, workflow checkpoints, middleware | Azure/Foundry gravity and broad surface area may exceed a minimal v1 |
-| [LangGraph](https://github.com/langchain-ai/langgraph) | Durable agent workflow framework | **Adopt candidate** | 37,349★; pushed 2026-07-15 | Durable graph semantics and inspectable state | Do not inherit the whole ecosystem when a thin state machine suffices |
-| [CrewAI](https://github.com/crewAIInc/crewAI) | Multi-agent automation framework | **Study/selectively adopt** | 55,563★; pushed 2026-07-15 | Autonomy inside deterministic workflow steps | Role-play abstractions can add prompt bulk without improving strong models |
-| [Temporal](https://github.com/temporalio/sdk-python) | Durable workflow engine | **Adopt when durability warrants** | 1,131★; pushed 2026-07-14 | Exactly-once workflow decisions with at-least-once activities and replay | Operational complexity is unjustified for a small local v1 |
-| [Oh My Codex (OMX)](https://github.com/Yeachan-Heo/oh-my-codex) | Coding-agent workflow layer | **Study deeply** | 32,023★; pushed 2026-07-15 | 2–5 skill budget, durable goal ledger, preflight context, over-orchestration warning | Madmax bypasses safeguards; tmux/team complexity is not a default |
-| [Oh My Claude Code](https://github.com/Yeachan-Heo/oh-my-claudecode) | Coding-agent orchestration layer | **Study** | 37,783★; pushed 2026-07-15 | Explicit model-agent compatibility matrix | Self-reported token savings and large role catalogs require independent evaluation |
-| [Vibe Kanban](https://github.com/BloopAI/vibe-kanban) | Coding-agent work manager | **Study** | 27,389★; pushed 2026-04-24 | Agent-agnostic work board and worktree lifecycle | Control-plane convenience is not a substitute for acceptance contracts and proof |
-| [OpenCode](https://github.com/anomalyco/opencode) | Coding agent | **Worker option** | 186,061★; pushed 2026-07-15 | Provider flexibility and ergonomic worker interface | Not a durable multi-agent factory by itself |
-| [Cline](https://github.com/cline/cline) | Coding agent | **Worker option** | 64,683★; pushed 2026-07-15 | Explicit user approvals and provider breadth | IDE-centric sessions do not provide factory durability |
-| [Roo Code](https://github.com/RooCodeInc/Roo-Code) | Coding agent | **Worker option** | 24,342★; pushed 2026-05-15 | Mode specialization and provider flexibility | Use as a worker, not the source of record |
-| [Aider](https://github.com/Aider-AI/aider) | Coding agent | **Worker/baseline option** | 47,399★; pushed 2026-05-22 | Repository map and commit-first interaction | Not a multi-agent control plane |
-| [AutoGen](https://github.com/microsoft/autogen) | Legacy multi-agent framework | **Migrate/learn history** | 59,748★; pushed 2026-04-15 | Layered core/AgentChat/extensions design | Official README directs new users to Microsoft Agent Framework |
-| [AG2](https://github.com/ag2ai/ag2) | Multi-agent framework | **Study** | 4,774★; pushed 2026-07-14 | Protocol-driven composition and optional extras | Conversation-first design can become hard to audit at scale |
-| [MetaGPT](https://github.com/FoundationAgents/MetaGPT) | Software-company simulation | **Mine concepts, do not copy whole** | 69,382★; pushed 2026-01-21 | Artifacts and SOPs between stages | Role simulation and prompt bulk predate stronger minimal-agent patterns |
-| [ChatDev](https://github.com/OpenBMB/ChatDev) | Software-company simulation | **Research reference** | 33,740★; pushed 2026-06-29 | Explicit phase contracts and review loops | Do not mistake theatrical role dialogue for production control semantics |
-| [Langfuse](https://github.com/langfuse/langfuse) | LLM observability and evals | **Adopt candidate** | 31,195★; pushed 2026-07-15 | Versioned prompts plus datasets tied to traces | Keep source-code and CI evidence in the factory database, not only the LLM observability store |
-| [Arize Phoenix](https://github.com/Arize-ai/phoenix) | AI observability and evals | **Adopt candidate** | 10,571★; pushed 2026-07-15 | OTel-native semantic layer and cross-framework instrumentation | Operational audit still needs immutable business events and policy decisions |
-| [E2B](https://github.com/e2b-dev/E2B) | Sandbox infrastructure | **Adopt candidate** | 12,984★; pushed 2026-07-15 | Fast disposable execution environments through a narrow SDK | Evaluate tenancy, egress, snapshot, data residency and cost guarantees |
-| [Daytona](https://github.com/daytonaio/daytona) | Sandbox infrastructure | **Caution / concepts only** | 72,256★; pushed 2026-07-09 | Control/interface/compute plane split and sandbox audit surface | Open-source core moved private and public repository is no longer maintained |
-| [Firecracker](https://github.com/firecracker-microvm/firecracker) | Isolation primitive | **Adopt through a platform** | 35,485★; pushed 2026-07-15 | Stronger tenant boundary than plain containers | Do not build a sandbox platform directly on Firecracker for v1 unless infrastructure is the product |
-| [Agent2Agent (A2A)](https://github.com/a2aproject/A2A) | Inter-agent protocol | **Support at boundary** | 24,801★; pushed 2026-07-15 | Protocol boundary; keep internal state model independent | A protocol is not a scheduler, lease system or correctness model |
-| [Model Context Protocol (MCP)](https://github.com/modelcontextprotocol/specification) | Tool/context protocol | **Support at boundary** | 8,599★; pushed 2026-07-15 | Standard adapter boundary and capability discovery | MCP servers expand the trust boundary; use allowlists, provenance and egress policy |
-| [Edict](https://github.com/cft0808/edict) | Emerging multi-agent control plane | **Study concepts** | 16,212★; pushed 2026-07-06 | Outbox, audited state machine and intervention-first dashboard | Claims require code-level and operational validation; terminology/UI are highly opinionated |
-| [Shannon](https://github.com/Kocoro-lab/Shannon) | Emerging multi-agent coding system | **Watchlist** | 2,104★; pushed 2026-06-08 | Inspect evolving task specialization patterns | Early maturity and smaller operational evidence base |
-| [RuFlo](https://github.com/ruvnet/ruflo) | Broad swarm platform | **Watch selectively** | 64,485★; pushed 2026-07-14 | Model-provider breadth and measurable readiness checks | Feature breadth is exactly the bloat risk; validate claims and isolate only useful components |
+| Project | Category | Recommendation | Evidence status | Activity snapshot | Best pattern to borrow | Principal caution |
+|---|---|---|---|---|---|---|
+| [Arize Phoenix](https://github.com/Arize-ai/phoenix) | AI observability and evals | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 10,573★; pushed 2026-07-15 | OTel-native semantic layer and cross-framework instrumentation | Operational audit still needs immutable business events and policy decisions |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Agent SDK | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 27,927★; pushed 2026-07-15 | Small primitives, sandbox agent, guardrails and tracing | Durable factory control plane and Git semantics remain your responsibility |
+| [Google ADK 2.0](https://github.com/google/adk-python) | Agent and workflow framework | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 20,621★; pushed 2026-07-15 | Separate Agent and Workflow primitives; Task API | Framework breadth can become platform coupling if used below the necessary layer |
+| [RuFlo](https://github.com/ruvnet/ruflo) | Broad swarm platform | **Watch selectively** | Claimed from project README unless explicitly marked Verified | 64,500★; pushed 2026-07-14 | Model-provider breadth and measurable readiness checks | Feature breadth is exactly the bloat risk; validate claims and isolate only useful components |
+| [Aider](https://github.com/Aider-AI/aider) | Coding agent | **Worker/baseline option** | Claimed from project README unless explicitly marked Verified | 47,400★; pushed 2026-05-22 | Repository map and commit-first interaction | Not a multi-agent control plane |
+| [Cline](https://github.com/cline/cline) | Coding agent | **Worker option** | Claimed from project README unless explicitly marked Verified | 64,686★; pushed 2026-07-15 | Explicit user approvals and provider breadth | IDE-centric sessions do not provide factory durability |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Coding agent | **Worker option** | Claimed from project README unless explicitly marked Verified | 106,002★; pushed 2026-07-15 | Open extension model and terminal-agent ergonomics | Evaluate sandbox and recovery semantics under the factory contract |
+| [goose](https://github.com/aaif-goose/goose) | Coding agent | **Worker option** | Claimed from project README unless explicitly marked Verified | 51,241★; pushed 2026-07-15 | Provider-agnostic worker and extension architecture | Confirm isolation, checkpoint, and evidence guarantees before production use |
+| [OpenAI Codex CLI](https://github.com/openai/codex) | Coding agent | **Primary worker candidate** | Claimed from project README unless explicitly marked Verified | 98,390★; pushed 2026-07-15 | Worker protocol, sandbox policy, and compact terminal-first operator loop | Keep Codex as a replaceable worker; do not use its conversation state as factory truth |
+| [OpenCode](https://github.com/anomalyco/opencode) | Coding agent | **Worker option** | Claimed from project README unless explicitly marked Verified | 186,089★; pushed 2026-07-15 | Provider flexibility and ergonomic worker interface | Not a durable multi-agent factory by itself |
+| [Roo Code](https://github.com/RooCodeInc/Roo-Code) | Coding agent | **Historical reference** | Claimed from project README unless explicitly marked Verified | 24,341★; pushed 2026-05-15 | Mode specialization and provider flexibility | The extension was shut down on May 15; the README directs users to the community ZooCode fork or Cline. |
+| [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) | Coding-agent SDK | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 7,637★; pushed 2026-07-15 | Application hooks, permission order, in-process MCP tools | Bundled CLI is powerful; sandbox and credential boundaries must be explicit |
+| [OpenHands Software Agent SDK](https://github.com/OpenHands/software-agent-sdk) | Coding-agent SDK | **Adopt or study** | Claimed from project README unless explicitly marked Verified | 901★; pushed 2026-07-15 | Agent Server boundary and workspace abstraction | Some operational guarantees live outside the README and require deeper validation |
+| [Agent Orchestrator](https://github.com/AgentWrapper/agent-orchestrator) | Coding-agent control plane | **Study** | Claimed from project README unless explicitly marked Verified | 8,266★; pushed 2026-07-15 | Worktree session model and SDLC feedback ingestion | Treat as a control-layer reference; verify crash and race semantics independently |
+| [OpenHands / Agent Canvas](https://github.com/OpenHands/OpenHands) | Coding-agent control plane | **Adopt or study** | Claimed from project README unless explicitly marked Verified | 80,865★; pushed 2026-07-15 | Backend abstraction, ACP compatibility, self-hosted control center | Unsandboxed mode has full filesystem access; project architecture is moving |
+| [Warren](https://github.com/jayminwest/warren) | Coding-agent control plane | **Study / control-plane reference** | Claimed from project README unless explicitly marked Verified | 119★; pushed 2026-07-14 | Ephemeral-run lifecycle, steering, and restart recovery | Capabilities are claimed from current project documentation and require runtime evaluation |
+| [Oh My Claude Code](https://github.com/Yeachan-Heo/oh-my-claudecode) | Coding-agent orchestration layer | **Study** | Claimed from project README unless explicitly marked Verified | 37,787★; pushed 2026-07-15 | Explicit model-agent compatibility matrix | Self-reported token savings and large role catalogs require independent evaluation |
+| [Vibe Kanban](https://github.com/BloopAI/vibe-kanban) | Coding-agent work manager | **Historical reference / do not newly adopt** | Claimed from project README unless explicitly marked Verified | 27,389★; pushed 2026-04-24 | Agent-agnostic work board and worktree lifecycle | The project README says Vibe Kanban is sunsetting; treat its work-board and worktree patterns as historical references, not an active adoption candidate. |
+| [Oh My Codex (OMX)](https://github.com/Yeachan-Heo/oh-my-codex) | Coding-agent workflow layer | **Study deeply** | Claimed from project README unless explicitly marked Verified | 32,027★; pushed 2026-07-15 | 2–5 skill budget, durable goal ledger, preflight context, over-orchestration warning | Madmax bypasses safeguards; tmux/team complexity is not a default |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | Durable agent workflow framework | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 37,354★; pushed 2026-07-15 | Durable graph semantics and inspectable state | Do not inherit the whole ecosystem when a thin state machine suffices |
+| [DBOS Transact](https://github.com/dbos-inc/dbos-transact-py) | Durable execution | **Strong Postgres-first option when durable workflows are required** | Claimed from project README unless explicitly marked Verified | 1,476★; pushed 2026-07-15 | Postgres-first durability without a separate orchestrator service | Validate side-effect and replay semantics against the factory effect gateway |
+| [Restate](https://github.com/restatedev/restate) | Durable execution | **Adopt when durable cross-service semantics are required** | Claimed from project README unless explicitly marked Verified | 4,168★; pushed 2026-07-15 | Durable calls, timers, stateful entities, and recovery model | Adds another semantic owner; adopt only after proving the in-app state machine is insufficient |
+| [Temporal](https://github.com/temporalio/sdk-python) | Durable workflow engine | **Adopt when durability warrants** | Claimed from project README unless explicitly marked Verified | 1,132★; pushed 2026-07-15 | Exactly-once workflow decisions with at-least-once activities and replay | Operational complexity is unjustified for a small local v1 |
+| [Shannon](https://github.com/Kocoro-lab/Shannon) | Emerging multi-agent coding system | **Watchlist** | Claimed from project README unless explicitly marked Verified | 2,106★; pushed 2026-06-08 | Inspect evolving task specialization patterns | Early maturity and smaller operational evidence base |
+| [Edict](https://github.com/cft0808/edict) | Emerging multi-agent control plane | **Study concepts** | Claimed from project README unless explicitly marked Verified | 16,213★; pushed 2026-07-06 | Outbox, audited state machine and intervention-first dashboard | Claims require code-level and operational validation; terminology/UI are highly opinionated |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Enterprise agent framework | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 12,134★; pushed 2026-07-15 | OTel-first operations, workflow checkpoints, middleware | Azure/Foundry gravity and broad surface area may exceed a minimal v1 |
+| [Agent2Agent (A2A)](https://github.com/a2aproject/A2A) | Inter-agent protocol | **Support at boundary** | Claimed from project README unless explicitly marked Verified | 24,803★; pushed 2026-07-15 | Protocol boundary; keep internal state model independent | A protocol is not a scheduler, lease system or correctness model |
+| [Firecracker](https://github.com/firecracker-microvm/firecracker) | Isolation primitive | **Adopt through a platform** | Claimed from project README unless explicitly marked Verified | 35,485★; pushed 2026-07-15 | Stronger tenant boundary than plain containers | Do not build a sandbox platform directly on Firecracker for v1 unless infrastructure is the product |
+| [Langfuse](https://github.com/langfuse/langfuse) | LLM observability and evals | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 31,205★; pushed 2026-07-15 | Versioned prompts plus datasets tied to traces | Keep source-code and CI evidence in the factory database, not only the LLM observability store |
+| [AutoGen](https://github.com/microsoft/autogen) | Legacy multi-agent framework | **Migrate/learn history** | Claimed from project README unless explicitly marked Verified | 59,749★; pushed 2026-04-15 | Layered core/AgentChat/extensions design | Official README directs new users to Microsoft Agent Framework |
+| [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) | Minimal coding-agent loop | **Use as baseline** | Claimed from project README unless explicitly marked Verified | 5,806★; pushed 2026-07-14 | Thin loop, bash-only interface, stateless command execution | Needs an external control plane, policy layer, and SDLC integrations |
+| [CrewAI](https://github.com/crewAIInc/crewAI) | Multi-agent automation framework | **Study/selectively adopt** | Claimed from project README unless explicitly marked Verified | 55,565★; pushed 2026-07-15 | Autonomy inside deterministic workflow steps | Role-play abstractions can add prompt bulk without improving strong models |
+| [AG2](https://github.com/ag2ai/ag2) | Multi-agent framework | **Study** | Claimed from project README unless explicitly marked Verified | 4,774★; pushed 2026-07-14 | Protocol-driven composition and optional extras | Conversation-first design can become hard to audit at scale |
+| [Daytona](https://github.com/daytonaio/daytona) | Sandbox infrastructure | **Caution / concepts only** | Claimed from project README unless explicitly marked Verified | 72,254★; pushed 2026-07-09 | Control/interface/compute plane split and sandbox audit surface | Open-source core moved private and public repository is no longer maintained |
+| [E2B](https://github.com/e2b-dev/E2B) | Sandbox infrastructure | **Adopt candidate** | Claimed from project README unless explicitly marked Verified | 12,985★; pushed 2026-07-15 | Fast disposable execution environments through a narrow SDK | Evaluate tenancy, egress, snapshot, data residency and cost guarantees |
+| [OpenAI Symphony](https://github.com/openai/symphony) | Software factory reference | **Study deeply** | Claimed from project README unless explicitly marked Verified | 25,968★; pushed 2026-06-09 | Proof bundles, harness engineering, work-level control plane | Explicitly a trusted-environment preview; not a turnkey enterprise platform |
+| [Attractor](https://github.com/strongdm/attractor) | Software factory specification | **Study deeply** | Claimed from project README unless explicitly marked Verified | 1,242★; pushed 2026-03-17 | Separate factory spec, agent-loop spec, and model-client spec | A blueprint, not production software |
+| [ChatDev](https://github.com/OpenBMB/ChatDev) | Software-company simulation | **Research reference** | Claimed from project README unless explicitly marked Verified | 33,740★; pushed 2026-06-29 | Explicit phase contracts and review loops | Do not mistake theatrical role dialogue for production control semantics |
+| [MetaGPT](https://github.com/FoundationAgents/MetaGPT) | Software-company simulation | **Mine concepts, do not copy whole** | Claimed from project README unless explicitly marked Verified | 69,384★; pushed 2026-01-21 | Artifacts and SOPs between stages | Role simulation and prompt bulk predate stronger minimal-agent patterns |
+| [Model Context Protocol (MCP)](https://github.com/modelcontextprotocol/specification) | Tool/context protocol | **Support at boundary** | Claimed from project README unless explicitly marked Verified | 8,600★; pushed 2026-07-15 | Standard adapter boundary and capability discovery | MCP servers expand the trust boundary; use allowlists, provenance and egress policy |
 
 # Detailed project notes
 
+## Arize Phoenix
+
+**Category:** AI observability and evals<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Production open source<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix)<br>
+**Snapshot:** 10,573 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `arize-phoenix-v18.0.0`.
+
+- **Orchestration:** Not an orchestrator
+- **Model routing:** Vendor-neutral integrations
+- **Context:** Versioned datasets, prompts and experiments
+- **Isolation:** Local, container or cloud deployment
+- **Reliability:** LLM evals and replayable experiments
+- **Observability:** OpenTelemetry/OpenInference traces
+- **SDLC coverage:** Debug/evaluate before and after deployment
+- **Borrow:** OTel-native semantic layer and cross-framework instrumentation
+- **Caution:** Operational audit still needs immutable business events and policy decisions
+
+## OpenAI Agents SDK
+
+**Category:** Agent SDK<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Actively released<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [openai/openai-agents-python](https://github.com/openai/openai-agents-python)<br>
+**Snapshot:** 27,927 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v0.18.2`.
+
+- **Orchestration:** Agents-as-tools, handoffs, runner and sandbox agents
+- **Model routing:** Provider-agnostic with OpenAI plus other providers
+- **Context:** Sessions and result/state primitives
+- **Isolation:** SandboxAgent with container-oriented workspaces
+- **Reliability:** Guardrails, human-in-the-loop, typed tools
+- **Observability:** Built-in tracing
+- **SDLC coverage:** General agent foundation; software lifecycle must be composed
+- **Borrow:** Small primitives, sandbox agent, guardrails and tracing
+- **Caution:** Durable factory control plane and Git semantics remain your responsibility
+
+## Google ADK 2.0
+
+**Category:** Agent and workflow framework<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Active 2.x release<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [google/adk-python](https://github.com/google/adk-python)<br>
+**Snapshot:** 20,621 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v2.4.0`.
+
+- **Orchestration:** Graph runtime with routing, fan-out/in, loops, retries, dynamic nodes and nested workflows
+- **Model routing:** Agent-level model configuration and provider integrations
+- **Context:** Sessions, state and structured Task API
+- **Isolation:** Deployment-specific
+- **Reliability:** Retry, state management, human-in-the-loop, structured delegation
+- **Observability:** Developer UI and ecosystem integrations
+- **SDLC coverage:** General production agent workflows, not code-factory specific
+- **Borrow:** Separate Agent and Workflow primitives; Task API
+- **Caution:** Framework breadth can become platform coupling if used below the necessary layer
+
+## RuFlo
+
+**Category:** Broad swarm platform<br>
+**Recommendation:** Watch selectively<br>
+**Maturity:** Very active and broad<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [ruvnet/ruflo](https://github.com/ruvnet/ruflo)<br>
+**Snapshot:** 64,500 GitHub stars; last push 2026-07-14; license metadata `MIT`; latest detected release `v3.30.2`.
+
+- **Orchestration:** Swarm topologies, tools, memory and planning
+- **Model routing:** Multi-model plus claimed adapter routing
+- **Context:** Persistent memory and large tool catalog
+- **Isolation:** Deployment-dependent
+- **Reliability:** Large feature surface with security/audit claims
+- **Observability:** Dashboard and audit tooling
+- **SDLC coverage:** GitHub ops and development tools
+- **Borrow:** Model-provider breadth and measurable readiness checks
+- **Caution:** Feature breadth is exactly the bloat risk; validate claims and isolate only useful components
+
+## Aider
+
+**Category:** Coding agent<br>
+**Recommendation:** Worker/baseline option<br>
+**Maturity:** Mature<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [Aider-AI/aider](https://github.com/Aider-AI/aider)<br>
+**Snapshot:** 47,400 GitHub stars; last push 2026-05-22; license metadata `Apache-2.0`; latest detected release `v0.86.0`.
+
+- **Orchestration:** Pair-programming loop with git integration
+- **Model routing:** Broad model support
+- **Context:** Repository map and selected files
+- **Isolation:** Local git repository
+- **Reliability:** Commit-centric changes and benchmark culture
+- **Observability:** Chat and git history
+- **SDLC coverage:** Implementation worker
+- **Borrow:** Repository map and commit-first interaction
+- **Caution:** Not a multi-agent control plane
+
+## Cline
+
+**Category:** Coding agent<br>
+**Recommendation:** Worker option<br>
+**Maturity:** Very active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [cline/cline](https://github.com/cline/cline)<br>
+**Snapshot:** 64,686 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `cli-v3.0.40`.
+
+- **Orchestration:** Human-supervised coding tasks in IDE/CLI
+- **Model routing:** Many providers and gateways
+- **Context:** Repository and IDE context
+- **Isolation:** Local tools with approval controls
+- **Reliability:** Human approval and task checkpoints
+- **Observability:** Visible tool stream and session history
+- **SDLC coverage:** Implementation/review worker
+- **Borrow:** Explicit user approvals and provider breadth
+- **Caution:** IDE-centric sessions do not provide factory durability
+
+## Gemini CLI
+
+**Category:** Coding agent<br>
+**Recommendation:** Worker option<br>
+**Maturity:** Active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)<br>
+**Snapshot:** 106,002 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v0.50.0`.
+
+- **Orchestration:** Open-source terminal agent with tool and extension system
+- **Model routing:** Gemini model family and configurable providers/extensions
+- **Context:** Repository files, project instructions, tools, and session history
+- **Isolation:** Tool approvals and local execution boundaries
+- **Reliability:** Checkpoint/session features claimed in project documentation
+- **Observability:** Terminal-visible actions and telemetry hooks
+- **SDLC coverage:** Implementation and repository workflows
+- **Borrow:** Open extension model and terminal-agent ergonomics
+- **Caution:** Evaluate sandbox and recovery semantics under the factory contract
+
+## goose
+
+**Category:** Coding agent<br>
+**Recommendation:** Worker option<br>
+**Maturity:** Active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [aaif-goose/goose](https://github.com/aaif-goose/goose)<br>
+**Snapshot:** 51,241 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v1.43.0`.
+
+- **Orchestration:** Open-source extensible local AI agent
+- **Model routing:** Multiple model providers
+- **Context:** Repository/local context plus extensions
+- **Isolation:** Local tool execution with operator controls
+- **Reliability:** Session and extension behavior claimed in documentation
+- **Observability:** Operator-visible local actions
+- **SDLC coverage:** Implementation and developer automation
+- **Borrow:** Provider-agnostic worker and extension architecture
+- **Caution:** Confirm isolation, checkpoint, and evidence guarantees before production use
+
+## OpenAI Codex CLI
+
+**Category:** Coding agent<br>
+**Recommendation:** Primary worker candidate<br>
+**Maturity:** Active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [openai/codex](https://github.com/openai/codex)<br>
+**Snapshot:** 98,390 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `rust-v0.144.4`.
+
+- **Orchestration:** CLI coding-agent harness with tool execution and approval controls
+- **Model routing:** OpenAI model family and reasoning controls
+- **Context:** Repository instructions, local files, and session state
+- **Isolation:** Sandbox and approval policy around local execution
+- **Reliability:** Resumable agent runs and explicit command outcomes
+- **Observability:** CLI-visible trajectory and logs
+- **SDLC coverage:** Implementation, review, test, and Git workflows
+- **Borrow:** Worker protocol, sandbox policy, and compact terminal-first operator loop
+- **Caution:** Keep Codex as a replaceable worker; do not use its conversation state as factory truth
+
+## OpenCode
+
+**Category:** Coding agent<br>
+**Recommendation:** Worker option<br>
+**Maturity:** Very active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [anomalyco/opencode](https://github.com/anomalyco/opencode)<br>
+**Snapshot:** 186,089 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v1.18.1`.
+
+- **Orchestration:** Interactive coding-agent sessions
+- **Model routing:** Multi-provider ecosystem
+- **Context:** Repository-aware agent context
+- **Isolation:** Local environment by default
+- **Reliability:** Tool and session features; factory guarantees external
+- **Observability:** Session UI/logs
+- **SDLC coverage:** Implementation worker
+- **Borrow:** Provider flexibility and ergonomic worker interface
+- **Caution:** Not a durable multi-agent factory by itself
+
+## Roo Code
+
+**Category:** Coding agent<br>
+**Recommendation:** Historical reference<br>
+**Maturity:** Shut down; repository archived<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code)<br>
+**Snapshot:** 24,341 GitHub stars; last push 2026-05-15; license metadata `Apache-2.0`; latest detected release `v3.54.0`.
+
+- **Orchestration:** Mode-based coding-agent workflows
+- **Model routing:** Multiple model providers
+- **Context:** Repository context and mode prompts
+- **Isolation:** Local execution with permissions
+- **Reliability:** Human-supervised tool use
+- **Observability:** IDE-visible actions
+- **SDLC coverage:** Implementation worker
+- **Borrow:** Mode specialization and provider flexibility
+- **Caution:** The extension was shut down on May 15; the README directs users to the community ZooCode fork or Cline.
+
+## Claude Agent SDK
+
+**Category:** Coding-agent SDK<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Actively released<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python)<br>
+**Snapshot:** 7,637 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v0.2.119`.
+
+- **Orchestration:** Programmatic Claude Code sessions with custom tools and hooks
+- **Model routing:** Claude-focused; model policy supplied by caller
+- **Context:** Claude Code project context and bidirectional session stream
+- **Isolation:** Working-directory boundary; stronger isolation must be provided externally
+- **Reliability:** Deterministic pre/post hooks and permission decisions
+- **Observability:** Message/event stream; external OpenTelemetry integration available
+- **SDLC coverage:** Strong implementation worker, not a complete factory
+- **Borrow:** Application hooks, permission order, in-process MCP tools
+- **Caution:** Bundled CLI is powerful; sandbox and credential boundaries must be explicit
+
+## OpenHands Software Agent SDK
+
+**Category:** Coding-agent SDK<br>
+**Recommendation:** Adopt or study<br>
+**Maturity:** Production-oriented SDK<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [OpenHands/software-agent-sdk](https://github.com/OpenHands/software-agent-sdk)<br>
+**Snapshot:** 901 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v1.36.1`.
+
+- **Orchestration:** Composable code agents and multi-agent tasks via Python/REST
+- **Model routing:** Model abstraction; example uses configurable LLM
+- **Context:** Conversation, tools, task tracker, skills/plugins
+- **Isolation:** Local or ephemeral Docker/Kubernetes workspaces through Agent Server
+- **Reliability:** Remote server, task tracking, benchmarked agent loop
+- **Observability:** Server APIs and trajectory-oriented tooling
+- **SDLC coverage:** GitHub workflow and CI/CD examples
+- **Borrow:** Agent Server boundary and workspace abstraction
+- **Caution:** Some operational guarantees live outside the README and require deeper validation
+
+## Agent Orchestrator
+
+**Category:** Coding-agent control plane<br>
+**Recommendation:** Study<br>
+**Maturity:** Active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [AgentWrapper/agent-orchestrator](https://github.com/AgentWrapper/agent-orchestrator)<br>
+**Snapshot:** 8,266 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v0.10.3`.
+
+- **Orchestration:** Local agent IDE/control layer across isolated sessions
+- **Model routing:** Adapters across coding-agent harnesses
+- **Context:** Per-session task and repository context
+- **Isolation:** Per-session Git worktrees
+- **Reliability:** Feedback loops from CI, reviews, and merge conflicts claimed
+- **Observability:** Session/control UI
+- **SDLC coverage:** PR, CI, review, and merge-conflict feedback loops
+- **Borrow:** Worktree session model and SDLC feedback ingestion
+- **Caution:** Treat as a control-layer reference; verify crash and race semantics independently
+
+## OpenHands / Agent Canvas
+
+**Category:** Coding-agent control plane<br>
+**Recommendation:** Adopt or study<br>
+**Maturity:** Beta control center; mature ecosystem<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)<br>
+**Snapshot:** 80,865 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `cloud-1.46.1`.
+
+- **Orchestration:** Always-on automations, schedules, webhooks, multi-backend agent control
+- **Model routing:** Any model and ACP-compatible agents
+- **Context:** Agent/server conversations plus skills and automation inputs
+- **Isolation:** Local, Docker, VM, cloud, or enterprise backends
+- **Reliability:** Persistent remote agents and automation server; security hardening required
+- **Observability:** Control-center UI and backend status
+- **SDLC coverage:** Slack, GitHub, Linear and scheduled maintenance workflows
+- **Borrow:** Backend abstraction, ACP compatibility, self-hosted control center
+- **Caution:** Unsandboxed mode has full filesystem access; project architecture is moving
+
+## Warren
+
+**Category:** Coding-agent control plane<br>
+**Recommendation:** Study / control-plane reference<br>
+**Maturity:** Active successor to Overstory<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [jayminwest/warren](https://github.com/jayminwest/warren)<br>
+**Snapshot:** 119 GitHub stars; last push 2026-07-14; license metadata `MIT`; latest detected release `v0.9.10`.
+
+- **Orchestration:** Short-lived sandboxed coding-agent runs with schedules and live steering
+- **Model routing:** Multiple coding-agent backends claimed
+- **Context:** Task/repository context delivered to ephemeral runs
+- **Isolation:** Ephemeral sandbox per run
+- **Reliability:** Restart recovery and run lifecycle claimed
+- **Observability:** Live run/control interface
+- **SDLC coverage:** Branch and PR output from managed runs
+- **Borrow:** Ephemeral-run lifecycle, steering, and restart recovery
+- **Caution:** Capabilities are claimed from current project documentation and require runtime evaluation
+
+## Oh My Claude Code
+
+**Category:** Coding-agent orchestration layer<br>
+**Recommendation:** Study<br>
+**Maturity:** Active community runtime<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)<br>
+**Snapshot:** 37,787 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v4.15.4`.
+
+- **Orchestration:** Specialized agents, automatic parallelization and persistent execution
+- **Model routing:** Role/tier model compatibility and cost-aware routing
+- **Context:** Reusable patterns and workflow guidance
+- **Isolation:** Claude Code environment; implementation-specific
+- **Reliability:** Verification-oriented persistent loops
+- **Observability:** HUD/statusline
+- **SDLC coverage:** Coding workflow layer rather than full platform
+- **Borrow:** Explicit model-agent compatibility matrix
+- **Caution:** Self-reported token savings and large role catalogs require independent evaluation
+
+## Vibe Kanban
+
+**Category:** Coding-agent work manager<br>
+**Recommendation:** Historical reference / do not newly adopt<br>
+**Maturity:** Sunsetting<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban)<br>
+**Snapshot:** 27,389 GitHub stars; last push 2026-04-24; license metadata `Apache-2.0`; latest detected release `v0.1.44-20260424091429`.
+
+- **Orchestration:** Task board across coding agents
+- **Model routing:** Multiple agent backends
+- **Context:** Task and repository workspace context
+- **Isolation:** Git worktrees and remote/self-hosted deployment
+- **Reliability:** Workspace lifecycle and cleanup controls
+- **Observability:** Kanban/status UI
+- **SDLC coverage:** Task-to-implementation management
+- **Borrow:** Agent-agnostic work board and worktree lifecycle
+- **Caution:** The project README says Vibe Kanban is sunsetting; treat its work-board and worktree patterns as historical references, not an active adoption candidate.
+
+## Oh My Codex (OMX)
+
+**Category:** Coding-agent workflow layer<br>
+**Recommendation:** Study deeply<br>
+**Maturity:** Active community runtime<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex)<br>
+**Snapshot:** 32,027 GitHub stars; last push 2026-07-15; license metadata `not asserted by API`; latest detected release `v0.20.1`.
+
+- **Orchestration:** Clarify, plan, durable goals, optional teams, missions and checkpoint ledgers
+- **Model routing:** Model/environment routing plus effort profiles
+- **Context:** Scoped AGENTS.md, selected skills, .omx plans/logs/memory/state
+- **Isolation:** Named git worktrees; team workers get dedicated worktrees
+- **Reliability:** Doctor plus real model smoke test, resumable missions, checkpoint artifacts
+- **Observability:** HUD, logs, mission summaries and ledgers
+- **SDLC coverage:** Strong planning-to-verified-change runtime; CI/CD remains external
+- **Borrow:** 2–5 skill budget, durable goal ledger, preflight context, over-orchestration warning
+- **Caution:** Madmax bypasses safeguards; tmux/team complexity is not a default
+
+## LangGraph
+
+**Category:** Durable agent workflow framework<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Mature active framework<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)<br>
+**Snapshot:** 37,354 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `1.2.9`.
+
+- **Orchestration:** Low-level state graphs and subgraphs
+- **Model routing:** Caller-defined; broad provider ecosystem
+- **Context:** Short- and long-term stateful memory
+- **Isolation:** External
+- **Reliability:** Durable execution and interrupts
+- **Observability:** LangSmith integration for traces, state transitions and evals
+- **SDLC coverage:** General long-running workflows
+- **Borrow:** Durable graph semantics and inspectable state
+- **Caution:** Do not inherit the whole ecosystem when a thin state machine suffices
+
+## DBOS Transact
+
+**Category:** Durable execution<br>
+**Recommendation:** Strong Postgres-first option when durable workflows are required<br>
+**Maturity:** Active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [dbos-inc/dbos-transact-py](https://github.com/dbos-inc/dbos-transact-py)<br>
+**Snapshot:** 1,476 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `2.27.0`.
+
+- **Orchestration:** Postgres-backed durable workflows, queues, and recovery
+- **Model routing:** Not a model router
+- **Context:** Durable workflow state
+- **Isolation:** Application/runtime dependent
+- **Reliability:** Recovery and exactly-once-style workflow semantics claimed in official documentation
+- **Observability:** Workflow introspection claimed
+- **SDLC coverage:** Durable background and human/external-system workflows
+- **Borrow:** Postgres-first durability without a separate orchestrator service
+- **Caution:** Validate side-effect and replay semantics against the factory effect gateway
+
+## Restate
+
+**Category:** Durable execution<br>
+**Recommendation:** Adopt when durable cross-service semantics are required<br>
+**Maturity:** Production-oriented<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [restatedev/restate](https://github.com/restatedev/restate)<br>
+**Snapshot:** 4,168 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `v1.7.2`.
+
+- **Orchestration:** Durable execution, communication, stateful entities, and timers
+- **Model routing:** Not a model router
+- **Context:** Workflow state rather than prompt context
+- **Isolation:** Application/runtime dependent
+- **Reliability:** Durable execution and recovery claimed in official documentation
+- **Observability:** OpenTelemetry integration claimed
+- **SDLC coverage:** Long-running agent and external-system workflow substrate
+- **Borrow:** Durable calls, timers, stateful entities, and recovery model
+- **Caution:** Adds another semantic owner; adopt only after proving the in-app state machine is insufficient
+
+## Temporal
+
+**Category:** Durable workflow engine<br>
+**Recommendation:** Adopt when durability warrants<br>
+**Maturity:** Production infrastructure<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [temporalio/sdk-python](https://github.com/temporalio/sdk-python)<br>
+**Snapshot:** 1,132 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `1.30.0`.
+
+- **Orchestration:** Deterministic workflows plus retried activities and child workflows
+- **Model routing:** External to engine
+- **Context:** Workflow event history, not LLM context
+- **Isolation:** Worker/activity deployment boundary
+- **Reliability:** Durable execution, replay, heartbeats, cancellation and retry semantics
+- **Observability:** Metrics and OpenTelemetry tracing
+- **SDLC coverage:** Backbone for long-running side-effectful processes
+- **Borrow:** Exactly-once workflow decisions with at-least-once activities and replay
+- **Caution:** Operational complexity is unjustified for a small local v1
+
+## Shannon
+
+**Category:** Emerging multi-agent coding system<br>
+**Recommendation:** Watchlist<br>
+**Maturity:** Early active<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [Kocoro-lab/Shannon](https://github.com/Kocoro-lab/Shannon)<br>
+**Snapshot:** 2,106 GitHub stars; last push 2026-06-08; license metadata `MIT`; latest detected release `v0.5.1`.
+
+- **Orchestration:** Multi-agent coding workflow
+- **Model routing:** Implementation-specific
+- **Context:** Repository/task artifacts
+- **Isolation:** Implementation-specific
+- **Reliability:** Requires deeper production validation
+- **Observability:** Implementation-specific
+- **SDLC coverage:** Coding-task focused
+- **Borrow:** Inspect evolving task specialization patterns
+- **Caution:** Early maturity and smaller operational evidence base
+
+## Edict
+
+**Category:** Emerging multi-agent control plane<br>
+**Recommendation:** Study concepts<br>
+**Maturity:** Fast-moving community project<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [cft0808/edict](https://github.com/cft0808/edict)<br>
+**Snapshot:** 16,213 GitHub stars; last push 2026-07-06; license metadata `MIT`; latest detected release `none detected`.
+
+- **Orchestration:** DAG decomposition, parallel dispatch, event bus and institutional review roles
+- **Model routing:** Implementation-specific
+- **Context:** Task state and review artifacts
+- **Isolation:** Docker deployment
+- **Reliability:** Redis Streams, transactional outbox, retries, locks and audited state machine claimed
+- **Observability:** Dashboard and full audit trail claimed
+- **SDLC coverage:** Includes coding, review, security and CI/CD departments
+- **Borrow:** Outbox, audited state machine and intervention-first dashboard
+- **Caution:** Claims require code-level and operational validation; terminology/UI are highly opinionated
+
+## Microsoft Agent Framework
+
+**Category:** Enterprise agent framework<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Production-oriented 1.x<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [microsoft/agent-framework](https://github.com/microsoft/agent-framework)<br>
+**Snapshot:** 12,134 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `python-1.11.0`.
+
+- **Orchestration:** Graph patterns for sequential, concurrent, handoff and group collaboration
+- **Model routing:** Multiple providers across Python and .NET
+- **Context:** Workflow state, checkpointing, declarative agents and skills
+- **Isolation:** Hosting-specific; Foundry and durable hosting patterns
+- **Reliability:** Checkpointing, restartability, time travel, middleware and human-in-loop
+- **Observability:** Built-in OpenTelemetry
+- **SDLC coverage:** End-to-end samples and hosting, but not a coding factory by itself
+- **Borrow:** OTel-first operations, workflow checkpoints, middleware
+- **Caution:** Azure/Foundry gravity and broad surface area may exceed a minimal v1
+
+## Agent2Agent (A2A)
+
+**Category:** Inter-agent protocol<br>
+**Recommendation:** Support at boundary<br>
+**Maturity:** Active standard<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [a2aproject/A2A](https://github.com/a2aproject/A2A)<br>
+**Snapshot:** 24,803 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v1.0.1`.
+
+- **Orchestration:** Cross-agent task exchange via sync, streaming and async push
+- **Model routing:** Agent discovery/selection belongs above protocol
+- **Context:** Structured text, files and JSON artifacts
+- **Isolation:** Transport/security implementation-dependent
+- **Reliability:** Protocol supports asynchronous interaction
+- **Observability:** Designed with enterprise observability in mind
+- **SDLC coverage:** Useful for external agent interoperability
+- **Borrow:** Protocol boundary; keep internal state model independent
+- **Caution:** A protocol is not a scheduler, lease system or correctness model
+
+## Firecracker
+
+**Category:** Isolation primitive<br>
+**Recommendation:** Adopt through a platform<br>
+**Maturity:** Production infrastructure<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [firecracker-microvm/firecracker](https://github.com/firecracker-microvm/firecracker)<br>
+**Snapshot:** 35,485 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v1.16.1`.
+
+- **Orchestration:** N/A
+- **Model routing:** N/A
+- **Context:** N/A
+- **Isolation:** MicroVM boundary
+- **Reliability:** Mature low-level runtime primitive
+- **Observability:** Host/runtime metrics must be integrated
+- **SDLC coverage:** Sandbox foundation
+- **Borrow:** Stronger tenant boundary than plain containers
+- **Caution:** Do not build a sandbox platform directly on Firecracker for v1 unless infrastructure is the product
+
+## Langfuse
+
+**Category:** LLM observability and evals<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Production platform<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [langfuse/langfuse](https://github.com/langfuse/langfuse)<br>
+**Snapshot:** 31,205 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `v3.213.0`.
+
+- **Orchestration:** Not an orchestrator
+- **Model routing:** Integrates with gateways and many providers
+- **Context:** Prompt management, datasets and trace context
+- **Isolation:** Self-host via Docker/Kubernetes
+- **Reliability:** Evaluations, datasets and experiments
+- **Observability:** Traces, sessions, costs and prompt versions
+- **SDLC coverage:** Pre-deployment tests and production monitoring
+- **Borrow:** Versioned prompts plus datasets tied to traces
+- **Caution:** Keep source-code and CI evidence in the factory database, not only the LLM observability store
+
+## AutoGen
+
+**Category:** Legacy multi-agent framework<br>
+**Recommendation:** Migrate/learn history<br>
+**Maturity:** Maintenance mode<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [microsoft/autogen](https://github.com/microsoft/autogen)<br>
+**Snapshot:** 59,749 GitHub stars; last push 2026-04-15; license metadata `CC-BY-4.0`; latest detected release `python-v0.7.5`.
+
+- **Orchestration:** Event-driven agents, group chats and distributed runtime
+- **Model routing:** Provider extensions
+- **Context:** Conversation-centric
+- **Isolation:** Code-execution extensions
+- **Reliability:** Benchmark tooling and human collaboration
+- **Observability:** Studio/bench ecosystem
+- **SDLC coverage:** General multi-agent applications
+- **Borrow:** Layered core/AgentChat/extensions design
+- **Caution:** Official README directs new users to Microsoft Agent Framework
+
+## mini-SWE-agent
+
+**Category:** Minimal coding-agent loop<br>
+**Recommendation:** Use as baseline<br>
+**Maturity:** Research and production baseline<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent)<br>
+**Snapshot:** 5,806 GitHub stars; last push 2026-07-14; license metadata `MIT`; latest detected release `v2.4.5`.
+
+- **Orchestration:** Single linear agent loop around bash
+- **Model routing:** LiteLLM/OpenRouter/Portkey compatibility
+- **Context:** Completely linear message history
+- **Isolation:** Local, Docker/Podman, Apptainer, bubblewrap and others
+- **Reliability:** Stateless subprocess actions, trajectory browser, simple failure surface
+- **Observability:** Trajectory equals message history; easy inspection
+- **SDLC coverage:** Focused on implementation/evaluation rather than full lifecycle
+- **Borrow:** Thin loop, bash-only interface, stateless command execution
+- **Caution:** Needs an external control plane, policy layer, and SDLC integrations
+
+## CrewAI
+
+**Category:** Multi-agent automation framework<br>
+**Recommendation:** Study/selectively adopt<br>
+**Maturity:** Active production-oriented<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)<br>
+**Snapshot:** 55,565 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `1.15.2`.
+
+- **Orchestration:** Role-based Crews wrapped by deterministic event-driven Flows
+- **Model routing:** Per-agent LLM configuration with multiple providers
+- **Context:** Roles, tasks, memory, knowledge and structured state
+- **Isolation:** External
+- **Reliability:** Checkpointing, async execution, human input, structured outputs
+- **Observability:** Commercial control plane adds traces, metrics and governance
+- **SDLC coverage:** General automation; examples are not a full software factory
+- **Borrow:** Autonomy inside deterministic workflow steps
+- **Caution:** Role-play abstractions can add prompt bulk without improving strong models
+
+## AG2
+
+**Category:** Multi-agent framework<br>
+**Recommendation:** Study<br>
+**Maturity:** Approaching 1.0<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [ag2ai/ag2](https://github.com/ag2ai/ag2)<br>
+**Snapshot:** 4,774 GitHub stars; last push 2026-07-14; license metadata `Apache-2.0`; latest detected release `v1.0.0b0`.
+
+- **Orchestration:** Protocol-driven swarms, group, nested and sequential patterns
+- **Model routing:** Multiple LLMs through configuration
+- **Context:** Conversation patterns and structured outputs
+- **Isolation:** Optional code execution; Docker configurable
+- **Reliability:** Human-in-loop and explicit termination
+- **Observability:** Application logging; external tracing recommended
+- **SDLC coverage:** General collaboration framework
+- **Borrow:** Protocol-driven composition and optional extras
+- **Caution:** Conversation-first design can become hard to audit at scale
+
+## Daytona
+
+**Category:** Sandbox infrastructure<br>
+**Recommendation:** Caution / concepts only<br>
+**Maturity:** Public repository unmaintained since June 2026<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [daytonaio/daytona](https://github.com/daytonaio/daytona)<br>
+**Snapshot:** 72,254 GitHub stars; last push 2026-07-09; license metadata `not asserted by API`; latest detected release `v0.190.0`.
+
+- **Orchestration:** Control plane for sandbox lifecycle
+- **Model routing:** N/A
+- **Context:** Stateful snapshots and filesystems
+- **Isolation:** Dedicated kernel/filesystem/network/vCPU model claimed
+- **Reliability:** Snapshots, webhooks, limits and persistent sandboxes
+- **Observability:** Audit logs and experimental OpenTelemetry
+- **SDLC coverage:** Execution substrate
+- **Borrow:** Control/interface/compute plane split and sandbox audit surface
+- **Caution:** Open-source core moved private and public repository is no longer maintained
+
+## E2B
+
+**Category:** Sandbox infrastructure<br>
+**Recommendation:** Adopt candidate<br>
+**Maturity:** Active managed/open-source infra<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [e2b-dev/E2B](https://github.com/e2b-dev/E2B)<br>
+**Snapshot:** 12,985 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `@e2b/cli@2.13.3`.
+
+- **Orchestration:** Sandbox lifecycle API
+- **Model routing:** N/A
+- **Context:** Filesystem and process state inside sandbox
+- **Isolation:** Secure isolated cloud sandboxes
+- **Reliability:** Programmable lifecycle and templates
+- **Observability:** Command/process outputs; integrate external tracing
+- **SDLC coverage:** Execution substrate
+- **Borrow:** Fast disposable execution environments through a narrow SDK
+- **Caution:** Evaluate tenancy, egress, snapshot, data residency and cost guarantees
+
 ## OpenAI Symphony
 
-**Category:** Software factory reference  
-**Recommendation:** Study deeply  
-**Maturity:** Engineering preview  
-**Repository:** [openai/symphony](https://github.com/openai/symphony)  
+**Category:** Software factory reference<br>
+**Recommendation:** Study deeply<br>
+**Maturity:** Engineering preview<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [openai/symphony](https://github.com/openai/symphony)<br>
 **Snapshot:** 25,968 GitHub stars; last push 2026-06-09; license metadata `Apache-2.0`; latest detected release `none detected`.
 
 - **Orchestration:** Work-item polling to isolated autonomous implementation runs
@@ -1755,10 +2591,11 @@ Artifact upload should be two-phase: request a scoped upload URL, upload content
 
 ## Attractor
 
-**Category:** Software factory specification  
-**Recommendation:** Study deeply  
-**Maturity:** Specification-first  
-**Repository:** [strongdm/attractor](https://github.com/strongdm/attractor)  
+**Category:** Software factory specification<br>
+**Recommendation:** Study deeply<br>
+**Maturity:** Specification-first<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [strongdm/attractor](https://github.com/strongdm/attractor)<br>
 **Snapshot:** 1,242 GitHub stars; last push 2026-03-17; license metadata `Apache-2.0`; latest detected release `none detected`.
 
 - **Orchestration:** Natural-language specifications for factory, coding loop, and unified LLM client
@@ -1771,372 +2608,13 @@ Artifact upload should be two-phase: request a scoped upload URL, upload content
 - **Borrow:** Separate factory spec, agent-loop spec, and model-client spec
 - **Caution:** A blueprint, not production software
 
-## OpenHands / Agent Canvas
-
-**Category:** Coding-agent control plane  
-**Recommendation:** Adopt or study  
-**Maturity:** Beta control center; mature ecosystem  
-**Repository:** [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)  
-**Snapshot:** 80,858 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `cloud-1.46.1`.
-
-- **Orchestration:** Always-on automations, schedules, webhooks, multi-backend agent control
-- **Model routing:** Any model and ACP-compatible agents
-- **Context:** Agent/server conversations plus skills and automation inputs
-- **Isolation:** Local, Docker, VM, cloud, or enterprise backends
-- **Reliability:** Persistent remote agents and automation server; security hardening required
-- **Observability:** Control-center UI and backend status
-- **SDLC coverage:** Slack, GitHub, Linear and scheduled maintenance workflows
-- **Borrow:** Backend abstraction, ACP compatibility, self-hosted control center
-- **Caution:** Unsandboxed mode has full filesystem access; project architecture is moving
-
-## OpenHands Software Agent SDK
-
-**Category:** Coding-agent SDK  
-**Recommendation:** Adopt or study  
-**Maturity:** Production-oriented SDK  
-**Repository:** [OpenHands/software-agent-sdk](https://github.com/OpenHands/software-agent-sdk)  
-**Snapshot:** 901 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v1.36.1`.
-
-- **Orchestration:** Composable code agents and multi-agent tasks via Python/REST
-- **Model routing:** Model abstraction; example uses configurable LLM
-- **Context:** Conversation, tools, task tracker, skills/plugins
-- **Isolation:** Local or ephemeral Docker/Kubernetes workspaces through Agent Server
-- **Reliability:** Remote server, task tracking, benchmarked agent loop
-- **Observability:** Server APIs and trajectory-oriented tooling
-- **SDLC coverage:** GitHub workflow and CI/CD examples
-- **Borrow:** Agent Server boundary and workspace abstraction
-- **Caution:** Some operational guarantees live outside the README and require deeper validation
-
-## mini-SWE-agent
-
-**Category:** Minimal coding-agent loop  
-**Recommendation:** Use as baseline  
-**Maturity:** Research and production baseline  
-**Repository:** [SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent)  
-**Snapshot:** 5,806 GitHub stars; last push 2026-07-14; license metadata `MIT`; latest detected release `v2.4.5`.
-
-- **Orchestration:** Single linear agent loop around bash
-- **Model routing:** LiteLLM/OpenRouter/Portkey compatibility
-- **Context:** Completely linear message history
-- **Isolation:** Local, Docker/Podman, Apptainer, bubblewrap and others
-- **Reliability:** Stateless subprocess actions, trajectory browser, simple failure surface
-- **Observability:** Trajectory equals message history; easy inspection
-- **SDLC coverage:** Focused on implementation/evaluation rather than full lifecycle
-- **Borrow:** Thin loop, bash-only interface, stateless command execution
-- **Caution:** Needs an external control plane, policy layer, and SDLC integrations
-
-## OpenAI Agents SDK
-
-**Category:** Agent SDK  
-**Recommendation:** Adopt candidate  
-**Maturity:** Actively released  
-**Repository:** [openai/openai-agents-python](https://github.com/openai/openai-agents-python)  
-**Snapshot:** 27,926 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v0.18.2`.
-
-- **Orchestration:** Agents-as-tools, handoffs, runner and sandbox agents
-- **Model routing:** Provider-agnostic with OpenAI plus other providers
-- **Context:** Sessions and result/state primitives
-- **Isolation:** SandboxAgent with container-oriented workspaces
-- **Reliability:** Guardrails, human-in-the-loop, typed tools
-- **Observability:** Built-in tracing
-- **SDLC coverage:** General agent foundation; software lifecycle must be composed
-- **Borrow:** Small primitives, sandbox agent, guardrails and tracing
-- **Caution:** Durable factory control plane and Git semantics remain your responsibility
-
-## Claude Agent SDK
-
-**Category:** Coding-agent SDK  
-**Recommendation:** Adopt candidate  
-**Maturity:** Actively released  
-**Repository:** [anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python)  
-**Snapshot:** 7,636 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v0.2.119`.
-
-- **Orchestration:** Programmatic Claude Code sessions with custom tools and hooks
-- **Model routing:** Claude-focused; model policy supplied by caller
-- **Context:** Claude Code project context and bidirectional session stream
-- **Isolation:** Working-directory boundary; stronger isolation must be provided externally
-- **Reliability:** Deterministic pre/post hooks and permission decisions
-- **Observability:** Message/event stream; external OpenTelemetry integration available
-- **SDLC coverage:** Strong implementation worker, not a complete factory
-- **Borrow:** Application hooks, permission order, in-process MCP tools
-- **Caution:** Bundled CLI is powerful; sandbox and credential boundaries must be explicit
-
-## Google ADK 2.0
-
-**Category:** Agent and workflow framework  
-**Recommendation:** Adopt candidate  
-**Maturity:** Active 2.x release  
-**Repository:** [google/adk-python](https://github.com/google/adk-python)  
-**Snapshot:** 20,620 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v2.4.0`.
-
-- **Orchestration:** Graph runtime with routing, fan-out/in, loops, retries, dynamic nodes and nested workflows
-- **Model routing:** Agent-level model configuration and provider integrations
-- **Context:** Sessions, state and structured Task API
-- **Isolation:** Deployment-specific
-- **Reliability:** Retry, state management, human-in-the-loop, structured delegation
-- **Observability:** Developer UI and ecosystem integrations
-- **SDLC coverage:** General production agent workflows, not code-factory specific
-- **Borrow:** Separate Agent and Workflow primitives; Task API
-- **Caution:** Framework breadth can become platform coupling if used below the necessary layer
-
-## Microsoft Agent Framework
-
-**Category:** Enterprise agent framework  
-**Recommendation:** Adopt candidate  
-**Maturity:** Production-oriented 1.x  
-**Repository:** [microsoft/agent-framework](https://github.com/microsoft/agent-framework)  
-**Snapshot:** 12,132 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `python-1.11.0`.
-
-- **Orchestration:** Graph patterns for sequential, concurrent, handoff and group collaboration
-- **Model routing:** Multiple providers across Python and .NET
-- **Context:** Workflow state, checkpointing, declarative agents and skills
-- **Isolation:** Hosting-specific; Foundry and durable hosting patterns
-- **Reliability:** Checkpointing, restartability, time travel, middleware and human-in-loop
-- **Observability:** Built-in OpenTelemetry
-- **SDLC coverage:** End-to-end samples and hosting, but not a coding factory by itself
-- **Borrow:** OTel-first operations, workflow checkpoints, middleware
-- **Caution:** Azure/Foundry gravity and broad surface area may exceed a minimal v1
-
-## LangGraph
-
-**Category:** Durable agent workflow framework  
-**Recommendation:** Adopt candidate  
-**Maturity:** Mature active framework  
-**Repository:** [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)  
-**Snapshot:** 37,349 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `1.2.9`.
-
-- **Orchestration:** Low-level state graphs and subgraphs
-- **Model routing:** Caller-defined; broad provider ecosystem
-- **Context:** Short- and long-term stateful memory
-- **Isolation:** External
-- **Reliability:** Durable execution and interrupts
-- **Observability:** LangSmith integration for traces, state transitions and evals
-- **SDLC coverage:** General long-running workflows
-- **Borrow:** Durable graph semantics and inspectable state
-- **Caution:** Do not inherit the whole ecosystem when a thin state machine suffices
-
-## CrewAI
-
-**Category:** Multi-agent automation framework  
-**Recommendation:** Study/selectively adopt  
-**Maturity:** Active production-oriented  
-**Repository:** [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)  
-**Snapshot:** 55,563 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `1.15.2`.
-
-- **Orchestration:** Role-based Crews wrapped by deterministic event-driven Flows
-- **Model routing:** Per-agent LLM configuration with multiple providers
-- **Context:** Roles, tasks, memory, knowledge and structured state
-- **Isolation:** External
-- **Reliability:** Checkpointing, async execution, human input, structured outputs
-- **Observability:** Commercial control plane adds traces, metrics and governance
-- **SDLC coverage:** General automation; examples are not a full software factory
-- **Borrow:** Autonomy inside deterministic workflow steps
-- **Caution:** Role-play abstractions can add prompt bulk without improving strong models
-
-## Temporal
-
-**Category:** Durable workflow engine  
-**Recommendation:** Adopt when durability warrants  
-**Maturity:** Production infrastructure  
-**Repository:** [temporalio/sdk-python](https://github.com/temporalio/sdk-python)  
-**Snapshot:** 1,131 GitHub stars; last push 2026-07-14; license metadata `MIT`; latest detected release `1.30.0`.
-
-- **Orchestration:** Deterministic workflows plus retried activities and child workflows
-- **Model routing:** External to engine
-- **Context:** Workflow event history, not LLM context
-- **Isolation:** Worker/activity deployment boundary
-- **Reliability:** Durable execution, replay, heartbeats, cancellation and retry semantics
-- **Observability:** Metrics and OpenTelemetry tracing
-- **SDLC coverage:** Backbone for long-running side-effectful processes
-- **Borrow:** Exactly-once workflow decisions with at-least-once activities and replay
-- **Caution:** Operational complexity is unjustified for a small local v1
-
-## Oh My Codex (OMX)
-
-**Category:** Coding-agent workflow layer  
-**Recommendation:** Study deeply  
-**Maturity:** Active community runtime  
-**Repository:** [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex)  
-**Snapshot:** 32,023 GitHub stars; last push 2026-07-15; license metadata `not asserted by API`; latest detected release `v0.20.1`.
-
-- **Orchestration:** Clarify, plan, durable goals, optional teams, missions and checkpoint ledgers
-- **Model routing:** Model/environment routing plus effort profiles
-- **Context:** Scoped AGENTS.md, selected skills, .omx plans/logs/memory/state
-- **Isolation:** Named git worktrees; team workers get dedicated worktrees
-- **Reliability:** Doctor plus real model smoke test, resumable missions, checkpoint artifacts
-- **Observability:** HUD, logs, mission summaries and ledgers
-- **SDLC coverage:** Strong planning-to-verified-change runtime; CI/CD remains external
-- **Borrow:** 2–5 skill budget, durable goal ledger, preflight context, over-orchestration warning
-- **Caution:** Madmax bypasses safeguards; tmux/team complexity is not a default
-
-## Oh My Claude Code
-
-**Category:** Coding-agent orchestration layer  
-**Recommendation:** Study  
-**Maturity:** Active community runtime  
-**Repository:** [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)  
-**Snapshot:** 37,783 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v4.15.4`.
-
-- **Orchestration:** Specialized agents, automatic parallelization and persistent execution
-- **Model routing:** Role/tier model compatibility and cost-aware routing
-- **Context:** Reusable patterns and workflow guidance
-- **Isolation:** Claude Code environment; implementation-specific
-- **Reliability:** Verification-oriented persistent loops
-- **Observability:** HUD/statusline
-- **SDLC coverage:** Coding workflow layer rather than full platform
-- **Borrow:** Explicit model-agent compatibility matrix
-- **Caution:** Self-reported token savings and large role catalogs require independent evaluation
-
-## Vibe Kanban
-
-**Category:** Coding-agent work manager  
-**Recommendation:** Study  
-**Maturity:** Active but fast-moving  
-**Repository:** [BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban)  
-**Snapshot:** 27,389 GitHub stars; last push 2026-04-24; license metadata `Apache-2.0`; latest detected release `v0.1.44-20260424091429`.
-
-- **Orchestration:** Task board across coding agents
-- **Model routing:** Multiple agent backends
-- **Context:** Task and repository workspace context
-- **Isolation:** Git worktrees and remote/self-hosted deployment
-- **Reliability:** Workspace lifecycle and cleanup controls
-- **Observability:** Kanban/status UI
-- **SDLC coverage:** Task-to-implementation management
-- **Borrow:** Agent-agnostic work board and worktree lifecycle
-- **Caution:** Control-plane convenience is not a substitute for acceptance contracts and proof
-
-## OpenCode
-
-**Category:** Coding agent  
-**Recommendation:** Worker option  
-**Maturity:** Very active  
-**Repository:** [anomalyco/opencode](https://github.com/anomalyco/opencode)  
-**Snapshot:** 186,061 GitHub stars; last push 2026-07-15; license metadata `MIT`; latest detected release `v1.18.1`.
-
-- **Orchestration:** Interactive coding-agent sessions
-- **Model routing:** Multi-provider ecosystem
-- **Context:** Repository-aware agent context
-- **Isolation:** Local environment by default
-- **Reliability:** Tool and session features; factory guarantees external
-- **Observability:** Session UI/logs
-- **SDLC coverage:** Implementation worker
-- **Borrow:** Provider flexibility and ergonomic worker interface
-- **Caution:** Not a durable multi-agent factory by itself
-
-## Cline
-
-**Category:** Coding agent  
-**Recommendation:** Worker option  
-**Maturity:** Very active  
-**Repository:** [cline/cline](https://github.com/cline/cline)  
-**Snapshot:** 64,683 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `cli-v3.0.40`.
-
-- **Orchestration:** Human-supervised coding tasks in IDE/CLI
-- **Model routing:** Many providers and gateways
-- **Context:** Repository and IDE context
-- **Isolation:** Local tools with approval controls
-- **Reliability:** Human approval and task checkpoints
-- **Observability:** Visible tool stream and session history
-- **SDLC coverage:** Implementation/review worker
-- **Borrow:** Explicit user approvals and provider breadth
-- **Caution:** IDE-centric sessions do not provide factory durability
-
-## Roo Code
-
-**Category:** Coding agent  
-**Recommendation:** Worker option  
-**Maturity:** Active  
-**Repository:** [RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code)  
-**Snapshot:** 24,342 GitHub stars; last push 2026-05-15; license metadata `Apache-2.0`; latest detected release `v3.54.0`.
-
-- **Orchestration:** Mode-based coding-agent workflows
-- **Model routing:** Multiple model providers
-- **Context:** Repository context and mode prompts
-- **Isolation:** Local execution with permissions
-- **Reliability:** Human-supervised tool use
-- **Observability:** IDE-visible actions
-- **SDLC coverage:** Implementation worker
-- **Borrow:** Mode specialization and provider flexibility
-- **Caution:** Use as a worker, not the source of record
-
-## Aider
-
-**Category:** Coding agent  
-**Recommendation:** Worker/baseline option  
-**Maturity:** Mature  
-**Repository:** [Aider-AI/aider](https://github.com/Aider-AI/aider)  
-**Snapshot:** 47,399 GitHub stars; last push 2026-05-22; license metadata `Apache-2.0`; latest detected release `v0.86.0`.
-
-- **Orchestration:** Pair-programming loop with git integration
-- **Model routing:** Broad model support
-- **Context:** Repository map and selected files
-- **Isolation:** Local git repository
-- **Reliability:** Commit-centric changes and benchmark culture
-- **Observability:** Chat and git history
-- **SDLC coverage:** Implementation worker
-- **Borrow:** Repository map and commit-first interaction
-- **Caution:** Not a multi-agent control plane
-
-## AutoGen
-
-**Category:** Legacy multi-agent framework  
-**Recommendation:** Migrate/learn history  
-**Maturity:** Maintenance mode  
-**Repository:** [microsoft/autogen](https://github.com/microsoft/autogen)  
-**Snapshot:** 59,748 GitHub stars; last push 2026-04-15; license metadata `CC-BY-4.0`; latest detected release `python-v0.7.5`.
-
-- **Orchestration:** Event-driven agents, group chats and distributed runtime
-- **Model routing:** Provider extensions
-- **Context:** Conversation-centric
-- **Isolation:** Code-execution extensions
-- **Reliability:** Benchmark tooling and human collaboration
-- **Observability:** Studio/bench ecosystem
-- **SDLC coverage:** General multi-agent applications
-- **Borrow:** Layered core/AgentChat/extensions design
-- **Caution:** Official README directs new users to Microsoft Agent Framework
-
-## AG2
-
-**Category:** Multi-agent framework  
-**Recommendation:** Study  
-**Maturity:** Approaching 1.0  
-**Repository:** [ag2ai/ag2](https://github.com/ag2ai/ag2)  
-**Snapshot:** 4,774 GitHub stars; last push 2026-07-14; license metadata `Apache-2.0`; latest detected release `v1.0.0b0`.
-
-- **Orchestration:** Protocol-driven swarms, group, nested and sequential patterns
-- **Model routing:** Multiple LLMs through configuration
-- **Context:** Conversation patterns and structured outputs
-- **Isolation:** Optional code execution; Docker configurable
-- **Reliability:** Human-in-loop and explicit termination
-- **Observability:** Application logging; external tracing recommended
-- **SDLC coverage:** General collaboration framework
-- **Borrow:** Protocol-driven composition and optional extras
-- **Caution:** Conversation-first design can become hard to audit at scale
-
-## MetaGPT
-
-**Category:** Software-company simulation  
-**Recommendation:** Mine concepts, do not copy whole  
-**Maturity:** Established research project  
-**Repository:** [geekan/MetaGPT](https://github.com/FoundationAgents/MetaGPT)  
-**Snapshot:** 69,382 GitHub stars; last push 2026-01-21; license metadata `MIT`; latest detected release `v0.8.1`.
-
-- **Orchestration:** Role-based software-company SOPs and artifacts
-- **Model routing:** Configurable models
-- **Context:** Role artifacts and shared project outputs
-- **Isolation:** Limited factory-grade isolation
-- **Reliability:** SOP/process constraints
-- **Observability:** Artifact-oriented outputs
-- **SDLC coverage:** Requirements through code/testing concepts
-- **Borrow:** Artifacts and SOPs between stages
-- **Caution:** Role simulation and prompt bulk predate stronger minimal-agent patterns
-
 ## ChatDev
 
-**Category:** Software-company simulation  
-**Recommendation:** Research reference  
-**Maturity:** Research/education  
-**Repository:** [OpenBMB/ChatDev](https://github.com/OpenBMB/ChatDev)  
+**Category:** Software-company simulation<br>
+**Recommendation:** Research reference<br>
+**Maturity:** Research/education<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [OpenBMB/ChatDev](https://github.com/OpenBMB/ChatDev)<br>
 **Snapshot:** 33,740 GitHub stars; last push 2026-06-29; license metadata `Apache-2.0`; latest detected release `v2.2.0`.
 
 - **Orchestration:** Chat-chain roles across design, coding and testing
@@ -2149,121 +2627,33 @@ Artifact upload should be two-phase: request a scoped upload URL, upload content
 - **Borrow:** Explicit phase contracts and review loops
 - **Caution:** Do not mistake theatrical role dialogue for production control semantics
 
-## Langfuse
+## MetaGPT
 
-**Category:** LLM observability and evals  
-**Recommendation:** Adopt candidate  
-**Maturity:** Production platform  
-**Repository:** [langfuse/langfuse](https://github.com/langfuse/langfuse)  
-**Snapshot:** 31,195 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `v3.213.0`.
+**Category:** Software-company simulation<br>
+**Recommendation:** Mine concepts, do not copy whole<br>
+**Maturity:** Established research project<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [geekan/MetaGPT](https://github.com/FoundationAgents/MetaGPT)<br>
+**Snapshot:** 69,384 GitHub stars; last push 2026-01-21; license metadata `MIT`; latest detected release `v0.8.1`.
 
-- **Orchestration:** Not an orchestrator
-- **Model routing:** Integrates with gateways and many providers
-- **Context:** Prompt management, datasets and trace context
-- **Isolation:** Self-host via Docker/Kubernetes
-- **Reliability:** Evaluations, datasets and experiments
-- **Observability:** Traces, sessions, costs and prompt versions
-- **SDLC coverage:** Pre-deployment tests and production monitoring
-- **Borrow:** Versioned prompts plus datasets tied to traces
-- **Caution:** Keep source-code and CI evidence in the factory database, not only the LLM observability store
-
-## Arize Phoenix
-
-**Category:** AI observability and evals  
-**Recommendation:** Adopt candidate  
-**Maturity:** Production open source  
-**Repository:** [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix)  
-**Snapshot:** 10,571 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `arize-phoenix-v18.0.0`.
-
-- **Orchestration:** Not an orchestrator
-- **Model routing:** Vendor-neutral integrations
-- **Context:** Versioned datasets, prompts and experiments
-- **Isolation:** Local, container or cloud deployment
-- **Reliability:** LLM evals and replayable experiments
-- **Observability:** OpenTelemetry/OpenInference traces
-- **SDLC coverage:** Debug/evaluate before and after deployment
-- **Borrow:** OTel-native semantic layer and cross-framework instrumentation
-- **Caution:** Operational audit still needs immutable business events and policy decisions
-
-## E2B
-
-**Category:** Sandbox infrastructure  
-**Recommendation:** Adopt candidate  
-**Maturity:** Active managed/open-source infra  
-**Repository:** [e2b-dev/E2B](https://github.com/e2b-dev/E2B)  
-**Snapshot:** 12,984 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `@e2b/cli@2.13.3`.
-
-- **Orchestration:** Sandbox lifecycle API
-- **Model routing:** N/A
-- **Context:** Filesystem and process state inside sandbox
-- **Isolation:** Secure isolated cloud sandboxes
-- **Reliability:** Programmable lifecycle and templates
-- **Observability:** Command/process outputs; integrate external tracing
-- **SDLC coverage:** Execution substrate
-- **Borrow:** Fast disposable execution environments through a narrow SDK
-- **Caution:** Evaluate tenancy, egress, snapshot, data residency and cost guarantees
-
-## Daytona
-
-**Category:** Sandbox infrastructure  
-**Recommendation:** Caution / concepts only  
-**Maturity:** Public repository unmaintained since June 2026  
-**Repository:** [daytonaio/daytona](https://github.com/daytonaio/daytona)  
-**Snapshot:** 72,256 GitHub stars; last push 2026-07-09; license metadata `not asserted by API`; latest detected release `v0.190.0`.
-
-- **Orchestration:** Control plane for sandbox lifecycle
-- **Model routing:** N/A
-- **Context:** Stateful snapshots and filesystems
-- **Isolation:** Dedicated kernel/filesystem/network/vCPU model claimed
-- **Reliability:** Snapshots, webhooks, limits and persistent sandboxes
-- **Observability:** Audit logs and experimental OpenTelemetry
-- **SDLC coverage:** Execution substrate
-- **Borrow:** Control/interface/compute plane split and sandbox audit surface
-- **Caution:** Open-source core moved private and public repository is no longer maintained
-
-## Firecracker
-
-**Category:** Isolation primitive  
-**Recommendation:** Adopt through a platform  
-**Maturity:** Production infrastructure  
-**Repository:** [firecracker-microvm/firecracker](https://github.com/firecracker-microvm/firecracker)  
-**Snapshot:** 35,485 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v1.16.1`.
-
-- **Orchestration:** N/A
-- **Model routing:** N/A
-- **Context:** N/A
-- **Isolation:** MicroVM boundary
-- **Reliability:** Mature low-level runtime primitive
-- **Observability:** Host/runtime metrics must be integrated
-- **SDLC coverage:** Sandbox foundation
-- **Borrow:** Stronger tenant boundary than plain containers
-- **Caution:** Do not build a sandbox platform directly on Firecracker for v1 unless infrastructure is the product
-
-## Agent2Agent (A2A)
-
-**Category:** Inter-agent protocol  
-**Recommendation:** Support at boundary  
-**Maturity:** Active standard  
-**Repository:** [a2aproject/A2A](https://github.com/a2aproject/A2A)  
-**Snapshot:** 24,801 GitHub stars; last push 2026-07-15; license metadata `Apache-2.0`; latest detected release `v1.0.1`.
-
-- **Orchestration:** Cross-agent task exchange via sync, streaming and async push
-- **Model routing:** Agent discovery/selection belongs above protocol
-- **Context:** Structured text, files and JSON artifacts
-- **Isolation:** Transport/security implementation-dependent
-- **Reliability:** Protocol supports asynchronous interaction
-- **Observability:** Designed with enterprise observability in mind
-- **SDLC coverage:** Useful for external agent interoperability
-- **Borrow:** Protocol boundary; keep internal state model independent
-- **Caution:** A protocol is not a scheduler, lease system or correctness model
+- **Orchestration:** Role-based software-company SOPs and artifacts
+- **Model routing:** Configurable models
+- **Context:** Role artifacts and shared project outputs
+- **Isolation:** Limited factory-grade isolation
+- **Reliability:** SOP/process constraints
+- **Observability:** Artifact-oriented outputs
+- **SDLC coverage:** Requirements through code/testing concepts
+- **Borrow:** Artifacts and SOPs between stages
+- **Caution:** Role simulation and prompt bulk predate stronger minimal-agent patterns
 
 ## Model Context Protocol (MCP)
 
-**Category:** Tool/context protocol  
-**Recommendation:** Support at boundary  
-**Maturity:** Active standard  
-**Repository:** [modelcontextprotocol/specification](https://github.com/modelcontextprotocol/specification)  
-**Snapshot:** 8,599 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `2025-11-25`.
+**Category:** Tool/context protocol<br>
+**Recommendation:** Support at boundary<br>
+**Maturity:** Active standard<br>
+**Evidence status:** Claimed from project README unless explicitly marked Verified<br>
+**Repository:** [modelcontextprotocol/specification](https://github.com/modelcontextprotocol/specification)<br>
+**Snapshot:** 8,600 GitHub stars; last push 2026-07-15; license metadata `NOASSERTION`; latest detected release `2025-11-25`.
 
 - **Orchestration:** Tool/resource/prompt interoperability, not workflow orchestration
 - **Model routing:** N/A
@@ -2275,60 +2665,6 @@ Artifact upload should be two-phase: request a scoped upload URL, upload content
 - **Borrow:** Standard adapter boundary and capability discovery
 - **Caution:** MCP servers expand the trust boundary; use allowlists, provenance and egress policy
 
-## Edict
-
-**Category:** Emerging multi-agent control plane  
-**Recommendation:** Study concepts  
-**Maturity:** Fast-moving community project  
-**Repository:** [cft0808/edict](https://github.com/cft0808/edict)  
-**Snapshot:** 16,212 GitHub stars; last push 2026-07-06; license metadata `MIT`; latest detected release `none detected`.
-
-- **Orchestration:** DAG decomposition, parallel dispatch, event bus and institutional review roles
-- **Model routing:** Implementation-specific
-- **Context:** Task state and review artifacts
-- **Isolation:** Docker deployment
-- **Reliability:** Redis Streams, transactional outbox, retries, locks and audited state machine claimed
-- **Observability:** Dashboard and full audit trail claimed
-- **SDLC coverage:** Includes coding, review, security and CI/CD departments
-- **Borrow:** Outbox, audited state machine and intervention-first dashboard
-- **Caution:** Claims require code-level and operational validation; terminology/UI are highly opinionated
-
-## Shannon
-
-**Category:** Emerging multi-agent coding system  
-**Recommendation:** Watchlist  
-**Maturity:** Early active  
-**Repository:** [Kocoro-lab/Shannon](https://github.com/Kocoro-lab/Shannon)  
-**Snapshot:** 2,104 GitHub stars; last push 2026-06-08; license metadata `MIT`; latest detected release `v0.5.1`.
-
-- **Orchestration:** Multi-agent coding workflow
-- **Model routing:** Implementation-specific
-- **Context:** Repository/task artifacts
-- **Isolation:** Implementation-specific
-- **Reliability:** Requires deeper production validation
-- **Observability:** Implementation-specific
-- **SDLC coverage:** Coding-task focused
-- **Borrow:** Inspect evolving task specialization patterns
-- **Caution:** Early maturity and smaller operational evidence base
-
-## RuFlo
-
-**Category:** Broad swarm platform  
-**Recommendation:** Watch selectively  
-**Maturity:** Very active and broad  
-**Repository:** [ruvnet/ruflo](https://github.com/ruvnet/ruflo)  
-**Snapshot:** 64,485 GitHub stars; last push 2026-07-14; license metadata `MIT`; latest detected release `v3.30.2`.
-
-- **Orchestration:** Swarm topologies, tools, memory and planning
-- **Model routing:** Multi-model plus claimed adapter routing
-- **Context:** Persistent memory and large tool catalog
-- **Isolation:** Deployment-dependent
-- **Reliability:** Large feature surface with security/audit claims
-- **Observability:** Dashboard and audit tooling
-- **SDLC coverage:** GitHub ops and development tools
-- **Borrow:** Model-provider breadth and measurable readiness checks
-- **Caution:** Feature breadth is exactly the bloat risk; validate claims and isolate only useful components
-
 ---
 
 # Feature taxonomy: must-have, good-to-have, later, and avoid
@@ -2338,7 +2674,7 @@ Artifact upload should be two-phase: request a scoped upload URL, upload content
 These are not optional even in a prototype that can write code:
 
 - exact repository/base-commit tracking;
-- separate branch/worktree per attempt;
+- separate branch and isolated checkout per attempt; trusted host worktrees only as an optimization;
 - bounded local/container execution;
 - explicit tool allowlist;
 - model/prompt/context version recording;
@@ -2355,9 +2691,9 @@ These are not optional even in a prototype that can write code:
 
 - normalized work item;
 - explicit state machine;
-- append-only domain events;
+- normalized current-state tables plus immutable transition journal and transactional outbox/inbox;
 - plan and acceptance contract;
-- sequential planner → implementer → verifier;
+- sequential planner → implementer → independently leased trusted verifier;
 - durable attempt/checkpoint records;
 - lease, heartbeat, fencing, retry classification;
 - transactional outbox and webhook deduplication;
@@ -2365,8 +2701,8 @@ These are not optional even in a prototype that can write code:
 
 ### Context and agents
 
-- provider-neutral agent adapter;
-- signed context manifest;
+- one in-process worker adapter and small stable event vocabulary;
+- versioned, hashed context manifest; sign it only when crossing a separately administered trust boundary;
 - repository instructions plus targeted file retrieval;
 - working-memory files;
 - typed handoff/evidence schemas;
@@ -2376,9 +2712,9 @@ These are not optional even in a prototype that can write code:
 ### Execution
 
 - pinned image;
-- one branch/worktree/sandbox per attempt;
+- one create-only branch plus isolated checkout/sandbox per attempt; host worktrees only for trusted runners;
 - resource/time/output quotas;
-- short-lived GitHub credential;
+- minimal credential/effect broker with short-lived, audience-bound GitHub capabilities;
 - egress allowlist;
 - fresh-environment verification.
 
@@ -2393,12 +2729,14 @@ These are not optional even in a prototype that can write code:
 
 ### Operations
 
-- OpenTelemetry traces;
-- immutable audit events;
+- OpenTelemetry traces exported to an existing backend or local storage;
+- immutable transition journal;
 - operator work inbox and attempt timeline;
 - cost/latency/pass/retry metrics;
 - per-attempt and global kill switch;
 - artifact retention/redaction.
+- atomic budget reservations and simple per-tenant/repository/user/risk-class WIP limits;
+- Postgres point-in-time recovery, encrypted backups, versioned/replicated object storage, RPO/RTO, and a successful restore drill.
 
 ## Tier 2 — strong “good to have” after the pilot proves value
 
@@ -2414,13 +2752,12 @@ These are not optional even in a prototype that can write code:
 - SBOM, provenance, dependency/license analysis;
 - Phoenix or Langfuse evaluation datasets;
 - prompt/model/harness experiments;
-- capability-based secrets broker;
 - policy-as-code for high-risk effects;
 - rollout/canary/production observation evidence;
-- fleet capacity and budget controls;
+- advanced fleet-capacity optimization beyond the Tier 1 ceilings;
 - stuck-run detection and operator intervention;
 - repository harness-readiness score;
-- disaster-recovery runbook and event replay tests.
+- expanded disaster-recovery automation and multi-region exercises beyond the Tier 1 restore baseline.
 
 ## Tier 3 — advanced capabilities earned by evidence
 
@@ -2445,7 +2782,7 @@ Add only when a concrete bottleneck and evaluation plan exist:
 
 1. **Twenty agent personas.** Replace with a few objective roles and typed contracts.
 2. **Agents talking to agents as the primary state store.** Persist artifacts/events.
-3. **Shared mutable checkout.** Parallelism without worktrees is corruption waiting to happen.
+3. **Shared mutable checkout or shared writable Git metadata.** Parallelism without isolated refs/config/hooks is corruption waiting to happen.
 4. **LLM-only workflow routing.** State, retry, permission, and effect decisions must be deterministic.
 5. **Vector memory for everything.** Start with relational metadata, repository search, files, and content-addressed artifacts.
 6. **A custom agent communication protocol.** Use internal typed events; support MCP/A2A at boundaries if needed.
@@ -2466,11 +2803,11 @@ Add only when a concrete bottleneck and evaluation plan exist:
 Build these because they encode company-specific correctness and governance:
 
 - work-item/plan/package/attempt/evidence data model;
-- state machines and domain events;
+- state machines, transition journal, and outbox/inbox contracts;
 - acceptance-contract schema;
 - policy/risk/approval rules;
 - context-manifest builder;
-- provider-neutral agent-adapter protocol;
+- one in-process worker adapter interface (`start`, `cancel`, `status`, `result`) and a small stable event vocabulary;
 - route policy and evaluation linkage;
 - evidence acceptance and proof bundles;
 - GitHub/task-tracker/deployment reconciliation;
@@ -2483,8 +2820,8 @@ Adopt proven components behind ports:
 
 - **agent worker:** OpenAI Agents/Codex, Claude Agent SDK, OpenHands SDK/Agent Server, OpenCode, or mini-SWE-agent;
 - **sandbox:** Docker/Kubernetes for trusted pilot, E2B-like provider for fast isolation, stronger microVM platform when required;
-- **workflow durability:** in-app outbox/state machine first; Temporal when long-running cross-service side effects justify it;
-- **observability:** OpenTelemetry plus Phoenix or Langfuse;
+- **workflow durability:** in-app state machine plus outbox/inbox first; Temporal, Restate, or DBOS when long-running cross-service semantics justify it;
+- **observability:** OpenTelemetry to the existing organizational backend first; Phoenix or Langfuse when model-specific datasets/evals become a measured need;
 - **source control:** GitHub App, Checks, Actions, merge queue;
 - **policy:** small versioned rule service first; OPA/Cedar when policy complexity warrants;
 - **protocols:** MCP tool adapters and A2A external interoperability;
@@ -2509,19 +2846,19 @@ Adopt proven components behind ports:
 | API/control plane | Python FastAPI or TypeScript service as modular monolith | independent team/scale/security boundary |
 | Database | Postgres | almost never replace; add replicas/partitioning |
 | Queue/outbox | Postgres outbox + worker poll/notify | queue throughput or isolation needs |
-| Workflow | explicit domain state machine | multi-day cross-service/human workflows → Temporal |
+| Workflow | explicit domain state machine | multi-day cross-service/human workflows → Temporal, Restate, or DBOS |
 | Workers | one Claude/Codex/OpenHands adapter | evaluation proves second route useful |
-| Workspace | git worktree | remains even with remote sandboxes |
+| Workspace | trusted local worktree; isolated clone/Git bundle for untrusted execution | host-side Git broker or managed isolated workspace |
 | Sandbox | Docker/Podman for trusted pilot | untrusted tenancy → E2B/microVM platform |
 | Artifacts | S3-compatible object store | retention/residency needs |
-| Tracing | OpenTelemetry + Phoenix | choose Langfuse if integrated prompt/eval workflow fits better |
+| Tracing | OpenTelemetry to existing/local backend | Phoenix or Langfuse when prompt/dataset/eval workflows justify it |
 | UI | server-rendered web app/HTMX or small React app | complex realtime collaboration |
 | Policy | versioned Python/TypeScript rules | multi-team policy authoring → OPA/Cedar |
 | CI/CD | GitHub Checks/Actions + existing deploy system | none; integrate rather than replace |
 
 ## Pilot topology
 
-One control-plane deployment, one Postgres, one object store, one worker pool, one sandbox provider/runtime, one GitHub App, one OTel collector, one Phoenix instance. Run in one region and one tenant boundary. Keep the schema tenant-aware from day one even if only one tenant exists.
+One control-plane deployment, one Postgres, one object store, one worker pool, one sandbox provider/runtime, one GitHub App, and one OTel collector exporting to the existing backend or local storage. Run in one region and one tenant boundary. Keep the schema tenant-aware from day one even if only one tenant exists. Add Phoenix/Langfuse only after model-specific analysis is an observed requirement.
 
 # Phased roadmap
 
@@ -2530,7 +2867,7 @@ One control-plane deployment, one Postgres, one object store, one worker pool, o
 - select 20–50 representative historical tasks across 2–3 repositories;
 - make bootstrap/tests deterministic;
 - define task/acceptance/evidence schemas;
-- build a single-agent worktree runner;
+- build a single-agent trusted-worktree runner, while preserving the isolated-clone contract for later untrusted execution;
 - record full trajectories, cost, diff, tests, and human outcome;
 - establish baseline against current human/agent workflow.
 
@@ -2539,13 +2876,16 @@ One control-plane deployment, one Postgres, one object store, one worker pool, o
 ## Phase 1 — four to six weeks: production pilot
 
 - modular monolith control plane;
-- work items/events/attempts/leases/outbox;
+- work items/current state/transition journal/attempts/leases/outbox/inbox;
 - GitHub App and PR/check integration;
 - planner/implementer/verifier;
 - Docker or managed sandbox;
 - policy router with two capability tiers;
 - OTel plus operator timeline;
 - manual approvals and kill switches;
+- minimal credential/effect broker and independent revocation path;
+- atomic budget reservations and simple WIP ceilings;
+- backup/PITR plus one successful restore-and-reconcile drill;
 - reconciler.
 
 **Exit:** low/medium-risk tasks reliably produce reviewable PRs with complete proof bundles; no autonomous merge/deploy.
@@ -2556,7 +2896,7 @@ One control-plane deployment, one Postgres, one object store, one worker pool, o
 - preview environments and e2e/browser evidence;
 - independent model-family review for selected risks;
 - prompt/model/harness datasets and experiments;
-- secrets broker and egress policy;
+- expanded policy-as-code and egress controls beyond the Tier 1 broker;
 - deployment integration, canary evidence, post-deploy observation;
 - repository readiness scoring.
 
@@ -2606,7 +2946,7 @@ The following are the highest-value videos in the inspected set. Dates, channels
 
 **Why it matters:** first-party demonstration of a frontier model using programmatic tool calling, Max Reasoning, subagents, sandbox processing, parallel work, and reintegration to build and polish a complete game. Watch as evidence that complex multi-agent/tool use is becoming model-native rather than purely framework-imposed.
 
-### [Meet Claude Fable 5](https://www.youtube.com/watch?v=Y9Wz2PV404E) — Anthropic, 9 June 2026
+### [Introducing Claude Fable 5](https://www.youtube.com/watch?v=Y9Wz2PV404E) — Anthropic, 9 June 2026
 
 **Why it matters:** official launch framing for days-long focus on complex tasks. Pair with Anthropic’s written release for the claims about millions of tokens, persistent file memory, and reduced helper scaffolding.
 
@@ -2614,25 +2954,25 @@ The following are the highest-value videos in the inspected set. Dates, channels
 
 **Why it matters:** official view of an agentic command center: parallel agents, projects, worktrees, reusable skills, automations, review, deployment, and tracking what shipped.
 
-### [Multitasking with Codex](https://www.youtube.com/watch?v=9ohXlkbXiM4) — OpenAI, 2 February 2026
+### [Multitasking with the Codex app](https://www.youtube.com/watch?v=9ohXlkbXiM4) — OpenAI, 6 February 2026
 
 **Why it matters:** concrete worktree pattern for delegating independent implementation tasks while preserving the developer’s primary workspace, then reviewing and applying PRs.
 
-### [Claude Code best practices](https://www.youtube.com/watch?v=gv0WHhKelSE) — Anthropic, 21 February 2026
+### [Claude Code best practices | Code w/ Claude](https://www.youtube.com/watch?v=gv0WHhKelSE) — Anthropic, 31 July 2025
 
 **Why it matters:** first-party guidance on parallel work, review with Claude, combining specialized subagents, and delegation in large-scale codebases.
 
-### [Mastering Claude Code in 30 minutes](https://www.youtube.com/watch?v=6eBSHbLKuN0) — Anthropic, 26 May 2026
+### [Mastering Claude Code in 30 minutes](https://www.youtube.com/watch?v=6eBSHbLKuN0) — Anthropic, 22 May 2025
 
 **Why it matters:** practical first-party guide to tool/repository usage. Useful for worker-harness design and operator training, not as a factory architecture by itself.
 
 ## Software factories and multi-agent architecture
 
-### [Software Factories](https://www.youtube.com/watch?v=htM02KMNZnk) — AI Engineer, World’s Fair 2026, 3 July 2026
+### [WF2026: Software Factories & Keynotes ft. Microsoft, OpenAI, OpenClaw, Z.ai (GLM), MiniMax, HF](https://www.youtube.com/watch?v=htM02KMNZnk) — AI Engineer, 1 July 2026
 
 **Why it matters:** direct treatment of software factories as a new engineering category. Use to understand the shift from individual agent supervision to a production system around autonomous work.
 
-### [The Multi-Agent Architecture That Actually Ships](https://www.youtube.com/watch?v=ow1we5PzK-o) — AI Engineer / Factory, 7 July 2026
+### [The Multi-Agent Architecture That Actually Ships — Luke Alvoeiro, Factory](https://www.youtube.com/watch?v=ow1we5PzK-o) — AI Engineer, 6 May 2026
 
 **Why it matters:** the strongest architecture talk in the set. Official chapters cover multi-agent roles, validator contracts, structured handoffs, model selection by role, autonomy versus human control, the orchestrator, serial execution over naive parallelism, and mission control.
 
@@ -2640,41 +2980,41 @@ The following are the highest-value videos in the inspected set. Dates, channels
 
 **Why it matters:** OpenHands’ forward-looking view of agentic software development, useful for comparing interaction patterns with the project’s later control-center direction.
 
-### [Stop Shipping Slop: Test Driven AI Development](https://www.youtube.com/watch?v=y60vYnBAvBI) — OpenHands, 26 May 2026
+### [Stop Shipping Slop: The Future of AI Code Is Quality](https://www.youtube.com/watch?v=y60vYnBAvBI) — OpenHands, 31 March 2026
 
 **Why it matters:** reinforces that agent quality depends on a feedback system and explicit test method. The official description states the key lesson: tell the agent how to test.
 
-### [From Agentic Coding to Agentic Software Development](https://www.youtube.com/watch?v=onVn-lnHZ9s) — GitHub, 15 April 2026
+### [Demo: end-to-end agentic development with GitHub Copilot](https://www.youtube.com/watch?v=onVn-lnHZ9s) — GitHub, 26 August 2025
 
 **Why it matters:** first-party GitHub view of end-to-end agentic development across planning, coding, review, and repository workflows.
 
-### [Multi-Agent Workflows in VS Code](https://www.youtube.com/watch?v=J5KTpq7hVn4) — Visual Studio Code, 5 February 2026
+### [Multi-agent workflows in VS Code](https://www.youtube.com/watch?v=J5KTpq7hVn4) — Visual Studio Code, 18 March 2026
 
 **Why it matters:** official demonstration of agent HQ, custom agents, handoffs, parallel background agents, and cloud agents inside the developer environment.
 
-### [Microsoft Agent Framework](https://www.youtube.com/watch?v=ob-TOPfQmbk) — GitHub, 3 March 2026
+### [Build apps & agents that scale with VS Code, GitHub Copilot, and Agent Framework](https://www.youtube.com/watch?v=ob-TOPfQmbk) — GitHub, 5 November 2025
 
 **Why it matters:** concise first-party overview of Microsoft’s unified successor direction for AutoGen/Semantic Kernel users, including multi-agent workflows.
 
-### [How the GitHub Copilot coding agent works](https://www.youtube.com/watch?v=1GVBRhDI5No) — GitHub, 20 November 2025
+### [How the GitHub Copilot coding agent works | GitHub Checkout](https://www.youtube.com/watch?v=1GVBRhDI5No) — GitHub, 30 May 2025
 
 **Why it matters:** useful product reference for issue assignment, ephemeral development environment, PR creation, GitHub Actions, branch protections, security validation, and audit logs.
 
 ## Workflow and evaluation
 
-### [The 9-Month AI Developer Workflow](https://www.youtube.com/watch?v=-QFHIoCo-Ko) — AI Engineer / Matt Pocock, 3 July 2026
+### [Full Walkthrough: Workflow for AI Coding — Matt Pocock](https://www.youtube.com/watch?v=-QFHIoCo-Ko) — AI Engineer, 24 April 2026
 
 **Why it matters:** unusually complete lifecycle: research, grill, PRD, tracer-bullet issues, TDD, human review, deployment, monitoring, and codebase design for agent effectiveness. This is a practical bridge between model demos and factory SDLC.
 
-### [Terminal-Bench: Testing Agents in Real Environments](https://www.youtube.com/watch?v=rTuU8FUlIvY) — AI Engineer, World’s Fair 2026, 3 July 2026
+### [Terminal-Bench: Pushing Claude Code, OpenAI Codex, Factory Droid, et al to the limits](https://www.youtube.com/watch?v=rTuU8FUlIvY) — Latent Space, 18 October 2025
 
 **Why it matters:** evaluation in realistic terminal environments. A factory needs trajectory and environment benchmarks, not only text benchmarks.
 
-### [The New Skill of Agentic Engineering](https://www.youtube.com/watch?v=96jN2OCOfLs) — Y Combinator / Andrej Karpathy, 25 March 2026
+### [Andrej Karpathy: From Vibe Coding to Agentic Engineering w/ Stephanie Zhan](https://www.youtube.com/watch?v=96jN2OCOfLs) — Sequoia Capital, 29 April 2026
 
 **Why it matters:** explains the emerging human skill of orchestrating agents and managing autonomy. Useful for operator UX and team operating-model decisions.
 
-### [Spec-Driven Development with AI Coding Agents](https://www.youtube.com/watch?v=mViFYTwWvcM) — Augment Code, 6 November 2025
+### [Spec-Driven Development: AI Assisted Coding Explained](https://www.youtube.com/watch?v=mViFYTwWvcM) — IBM Technology, 28 February 2026
 
 **Why it matters:** spec-first development and task decomposition are central to dependable autonomous work. Compare with StrongDM Attractor’s natural-language specifications and our acceptance-contract approach.
 
@@ -2688,7 +3028,7 @@ The following are the highest-value videos in the inspected set. Dates, channels
 
 **Why it matters:** production-oriented Google Cloud framing of startup multi-agent workflows, useful for operationalizing agent/workflow separation rather than remaining at demo level.
 
-### [How Multi-Agent Systems Actually Work](https://www.youtube.com/watch?v=sWH0T4Zez6I) — IBM Technology, 25 June 2025
+### [Multi Agent Systems Explained: How AI Agents & LLMs Work Together](https://www.youtube.com/watch?v=sWH0T4Zez6I) — IBM Technology, 15 December 2025
 
 **Why it matters:** accessible conceptual grounding in supervisor, handoff, routing, teams, and autonomy patterns. Use for onboarding, not as evidence of production guarantees.
 
@@ -2711,10 +3051,10 @@ For a focused two-hour architecture review:
 
 - Work-item state, isolation, proof, deterministic policy, and audit should live outside the model.
 - Minimal workers have become more competitive as models improve.
-- Worktrees plus sandboxes are complementary boundaries.
+- Workspace isolation and runtime isolation are complementary boundaries; ordinary Git worktrees alone still share common mutable Git metadata.
 - Validation contracts and independent evidence are more important than increasing agent count.
 - Model routing should be role/risk/budget-aware and evaluation-driven.
-- OpenTelemetry plus a domain event ledger provides better observability than either alone.
+- OpenTelemetry plus an immutable transition journal provides better operational evidence than either alone.
 - Existing GitHub/CI/CD/deployment systems should remain authoritative surfaces.
 
 These conclusions appear across multiple independent first-party repositories and videos.
@@ -2744,60 +3084,67 @@ The right next step is not another framework comparison. It is a controlled pilo
 
 All sources below were directly enumerated or inspected on 15 July 2026. Repository metrics are time-sensitive. “Latest release” means the latest release returned by the GitHub API; absence does not prove a project has no package release.
 
-## GitHub repositories (50)
+## GitHub repositories (57)
 
-| Repository | Stars | Forks | Language | License | Latest release | Last push |
-|---|---:|---:|---|---|---|---|
-| [anomalyco/opencode](https://github.com/anomalyco/opencode) | 186,061 | 23,288 | TypeScript | MIT | v1.18.1 | 2026-07-15 |
-| [anthropics/claude-code](https://github.com/anthropics/claude-code) | 137,941 | 22,246 | Python | — | v2.1.210 | 2026-07-14 |
-| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 80,858 | 10,324 | Python | NOASSERTION | cloud-1.46.1 | 2026-07-15 |
-| [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 77,101 | 10,479 | Python | MIT | v2.0.0 | 2026-07-15 |
-| [daytonaio/daytona](https://github.com/daytonaio/daytona) | 72,256 | 5,661 | — | — | v0.190.0 | 2026-07-09 |
-| [geekan/MetaGPT](https://github.com/FoundationAgents/MetaGPT) | 69,382 | 8,844 | Python | MIT | v0.8.1 | 2026-01-21 |
-| [cline/cline](https://github.com/cline/cline) | 64,683 | 6,918 | TypeScript | Apache-2.0 | cli-v3.0.40 | 2026-07-15 |
-| [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | 64,485 | 7,666 | TypeScript | MIT | v3.30.2 | 2026-07-14 |
-| [microsoft/autogen](https://github.com/microsoft/autogen) | 59,748 | 8,995 | Python | CC-BY-4.0 | python-v0.7.5 | 2026-04-15 |
-| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | 55,563 | 7,837 | Python | MIT | 1.15.2 | 2026-07-15 |
-| [Aider-AI/aider](https://github.com/Aider-AI/aider) | 47,399 | 4,733 | Python | Apache-2.0 | v0.86.0 | 2026-05-22 |
-| [wshobson/agents](https://github.com/wshobson/agents) | 37,929 | 4,077 | Python | MIT | — | 2026-07-14 |
-| [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | 37,783 | 3,409 | TypeScript | MIT | v4.15.4 | 2026-07-15 |
-| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 37,349 | 6,257 | Python | MIT | 1.2.9 | 2026-07-15 |
-| [firecracker-microvm/firecracker](https://github.com/firecracker-microvm/firecracker) | 35,485 | 2,506 | Rust | Apache-2.0 | v1.16.1 | 2026-07-15 |
-| [continuedev/continue](https://github.com/continuedev/continue) | 34,889 | 5,050 | TypeScript | Apache-2.0 | v2.0.0-vscode | 2026-07-15 |
-| [OpenBMB/ChatDev](https://github.com/OpenBMB/ChatDev) | 33,740 | 4,199 | Python | Apache-2.0 | v2.2.0 | 2026-06-29 |
-| [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) | 32,023 | 2,482 | TypeScript | — | v0.20.1 | 2026-07-15 |
-| [langfuse/langfuse](https://github.com/langfuse/langfuse) | 31,195 | 3,289 | TypeScript | NOASSERTION | v3.213.0 | 2026-07-15 |
-| [getzep/graphiti](https://github.com/getzep/graphiti) | 28,750 | 2,903 | Python | Apache-2.0 | v0.29.2 | 2026-07-15 |
-| [microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) | 28,314 | 4,680 | C# | MIT | dotnet-1.78.0 | 2026-07-10 |
-| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | 27,926 | 4,329 | Python | MIT | v0.18.2 | 2026-07-15 |
-| [BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban) | 27,389 | 2,907 | Rust | Apache-2.0 | v0.1.44-20260424091429 | 2026-04-24 |
-| [openai/symphony](https://github.com/openai/symphony) | 25,968 | 2,629 | Elixir | Apache-2.0 | — | 2026-06-09 |
-| [a2aproject/A2A](https://github.com/a2aproject/A2A) | 24,801 | 2,506 | Shell | Apache-2.0 | v1.0.1 | 2026-07-15 |
-| [RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code) | 24,342 | 3,371 | TypeScript | Apache-2.0 | v3.54.0 | 2026-05-15 |
-| [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) | 23,390 | 2,410 | Python | Apache-2.0 | 3.7.8 | 2026-07-15 |
-| [google/adk-python](https://github.com/google/adk-python) | 20,620 | 3,694 | Python | Apache-2.0 | v2.4.0 | 2026-07-15 |
-| [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent) | 19,818 | 2,167 | Python | MIT | v1.1.0 | 2026-07-13 |
-| [microsoft/agent-lightning](https://github.com/microsoft/agent-lightning) | 17,391 | 1,523 | Python | MIT | v0.3.0 | 2026-04-29 |
-| [cft0808/edict](https://github.com/cft0808/edict) | 16,212 | 1,704 | Python | MIT | — | 2026-07-06 |
-| [dagster-io/dagster](https://github.com/dagster-io/dagster) | 15,840 | 2,195 | Python | Apache-2.0 | 1.13.13 | 2026-07-15 |
-| [e2b-dev/E2B](https://github.com/e2b-dev/E2B) | 12,984 | 965 | Python | Apache-2.0 | @e2b/cli@2.13.3 | 2026-07-15 |
-| [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | 12,132 | 2,036 | Python | MIT | python-1.11.0 | 2026-07-15 |
-| [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | 10,571 | 986 | Python | NOASSERTION | arize-phoenix-v18.0.0 | 2026-07-15 |
-| [modelcontextprotocol/specification](https://github.com/modelcontextprotocol/modelcontextprotocol) | 8,599 | 1,650 | TypeScript | NOASSERTION | 2025-11-25 | 2026-07-15 |
-| [anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) | 7,636 | 1,177 | Python | MIT | v0.2.119 | 2026-07-15 |
-| [kyegomez/swarms](https://github.com/kyegomez/swarms) | 6,943 | 959 | Python | Apache-2.0 | 6.8.1 | 2026-07-13 |
-| [microsoft/TaskWeaver](https://github.com/microsoft/TaskWeaver) | 6,173 | 781 | Python | MIT | v0.0.1 | 2026-03-23 |
-| [SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) | 5,806 | 805 | Python | MIT | v2.4.5 | 2026-07-14 |
-| [ag2ai/ag2](https://github.com/ag2ai/ag2) | 4,774 | 673 | Python | Apache-2.0 | v1.0.0b0 | 2026-07-14 |
-| [VRSEN/agency-swarm](https://github.com/VRSEN/agency-swarm) | 4,481 | 1,056 | Python | MIT | v1.10.3 | 2026-07-14 |
-| [Kocoro-lab/Shannon](https://github.com/Kocoro-lab/Shannon) | 2,104 | 335 | Go | MIT | v0.5.1 | 2026-06-08 |
-| [docker/mcp-gateway](https://github.com/docker/mcp-gateway) | 1,486 | 248 | Go | MIT | — | 2026-07-09 |
-| [jayminwest/overstory](https://github.com/jayminwest/overstory) | 1,332 | 211 | TypeScript | MIT | v0.11.0 | 2026-05-28 |
-| [strongdm/attractor](https://github.com/strongdm/attractor) | 1,242 | 193 | — | Apache-2.0 | — | 2026-03-17 |
-| [temporalio/sdk-python](https://github.com/temporalio/sdk-python) | 1,131 | 205 | Python | MIT | 1.30.0 | 2026-07-14 |
-| [patoles/agent-flow](https://github.com/patoles/agent-flow) | 1,058 | 116 | TypeScript | Apache-2.0 | v0.9.1 | 2026-07-11 |
-| [Factory-AI/factory](https://github.com/Factory-AI/factory) | 1,027 | 82 | — | — | — | 2026-07-15 |
-| [OpenHands/software-agent-sdk](https://github.com/OpenHands/software-agent-sdk) | 901 | 351 | Python | MIT | v1.36.1 | 2026-07-15 |
+| Repository | Lifecycle snapshot | Stars | Forks | Language | License | Latest release | Last push |
+|---|---|---:|---:|---|---|---|---|
+| [anomalyco/opencode](https://github.com/anomalyco/opencode) | Not archived in API snapshot | 186,089 | 23,288 | TypeScript | MIT | v1.18.1 | 2026-07-15 |
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | Not archived in API snapshot | 137,952 | 22,246 | Python | — | v2.1.210 | 2026-07-14 |
+| [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | Not archived in API snapshot | 106,002 | 14,263 | TypeScript | Apache-2.0 | v0.50.0 | 2026-07-15 |
+| [openai/codex](https://github.com/openai/codex) | Not archived in API snapshot | 98,390 | 14,671 | Rust | Apache-2.0 | rust-v0.144.4 | 2026-07-15 |
+| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | Not archived in API snapshot | 80,865 | 10,327 | Python | NOASSERTION | cloud-1.46.1 | 2026-07-15 |
+| [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | Not archived in API snapshot | 77,105 | 10,481 | Python | MIT | v2.0.0 | 2026-07-15 |
+| [daytonaio/daytona](https://github.com/daytonaio/daytona) | Not archived in API snapshot | 72,254 | 5,661 | — | — | v0.190.0 | 2026-07-09 |
+| [geekan/MetaGPT](https://github.com/FoundationAgents/MetaGPT) | Not archived in API snapshot | 69,384 | 8,844 | Python | MIT | v0.8.1 | 2026-01-21 |
+| [cline/cline](https://github.com/cline/cline) | Not archived in API snapshot | 64,686 | 6,917 | TypeScript | Apache-2.0 | cli-v3.0.40 | 2026-07-15 |
+| [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | Not archived in API snapshot | 64,500 | 7,668 | TypeScript | MIT | v3.30.2 | 2026-07-14 |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | Not archived in API snapshot | 59,749 | 8,995 | Python | CC-BY-4.0 | python-v0.7.5 | 2026-04-15 |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | Not archived in API snapshot | 55,565 | 7,837 | Python | MIT | 1.15.2 | 2026-07-15 |
+| [aaif-goose/goose](https://github.com/aaif-goose/goose) | Not archived in API snapshot | 51,241 | 5,695 | Rust | Apache-2.0 | v1.43.0 | 2026-07-15 |
+| [Aider-AI/aider](https://github.com/Aider-AI/aider) | Not archived in API snapshot | 47,400 | 4,734 | Python | Apache-2.0 | v0.86.0 | 2026-05-22 |
+| [wshobson/agents](https://github.com/wshobson/agents) | Not archived in API snapshot | 37,929 | 4,078 | Python | MIT | — | 2026-07-14 |
+| [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | Not archived in API snapshot | 37,787 | 3,409 | TypeScript | MIT | v4.15.4 | 2026-07-15 |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Not archived in API snapshot | 37,354 | 6,258 | Python | MIT | 1.2.9 | 2026-07-15 |
+| [firecracker-microvm/firecracker](https://github.com/firecracker-microvm/firecracker) | Not archived in API snapshot | 35,485 | 2,506 | Rust | Apache-2.0 | v1.16.1 | 2026-07-15 |
+| [continuedev/continue](https://github.com/continuedev/continue) | Not archived in API snapshot | 34,890 | 5,050 | TypeScript | Apache-2.0 | v2.0.0-vscode | 2026-07-15 |
+| [OpenBMB/ChatDev](https://github.com/OpenBMB/ChatDev) | Not archived in API snapshot | 33,740 | 4,201 | Python | Apache-2.0 | v2.2.0 | 2026-06-29 |
+| [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) | Not archived in API snapshot | 32,027 | 2,482 | TypeScript | — | v0.20.1 | 2026-07-15 |
+| [langfuse/langfuse](https://github.com/langfuse/langfuse) | Not archived in API snapshot | 31,205 | 3,288 | TypeScript | NOASSERTION | v3.213.0 | 2026-07-15 |
+| [getzep/graphiti](https://github.com/getzep/graphiti) | Not archived in API snapshot | 28,753 | 2,902 | Python | Apache-2.0 | v0.29.2 | 2026-07-15 |
+| [microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) | Not archived in API snapshot | 28,315 | 4,679 | C# | MIT | dotnet-1.78.0 | 2026-07-10 |
+| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | Not archived in API snapshot | 27,927 | 4,330 | Python | MIT | v0.18.2 | 2026-07-15 |
+| [BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban) | Not archived in API snapshot | 27,389 | 2,907 | Rust | Apache-2.0 | v0.1.44-20260424091429 | 2026-04-24 |
+| [openai/symphony](https://github.com/openai/symphony) | Not archived in API snapshot | 25,968 | 2,629 | Elixir | Apache-2.0 | — | 2026-06-09 |
+| [a2aproject/A2A](https://github.com/a2aproject/A2A) | Not archived in API snapshot | 24,803 | 2,506 | Shell | Apache-2.0 | v1.0.1 | 2026-07-15 |
+| [RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code) | Archived | 24,341 | 3,371 | TypeScript | Apache-2.0 | v3.54.0 | 2026-05-15 |
+| [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) | Not archived in API snapshot | 23,389 | 2,410 | Python | Apache-2.0 | 3.7.8 | 2026-07-15 |
+| [google/adk-python](https://github.com/google/adk-python) | Not archived in API snapshot | 20,621 | 3,695 | Python | Apache-2.0 | v2.4.0 | 2026-07-15 |
+| [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent) | Not archived in API snapshot | 19,818 | 2,167 | Python | MIT | v1.1.0 | 2026-07-13 |
+| [microsoft/agent-lightning](https://github.com/microsoft/agent-lightning) | Not archived in API snapshot | 17,391 | 1,523 | Python | MIT | v0.3.0 | 2026-04-29 |
+| [cft0808/edict](https://github.com/cft0808/edict) | Not archived in API snapshot | 16,213 | 1,704 | Python | MIT | — | 2026-07-06 |
+| [dagster-io/dagster](https://github.com/dagster-io/dagster) | Not archived in API snapshot | 15,841 | 2,195 | Python | Apache-2.0 | 1.13.13 | 2026-07-15 |
+| [e2b-dev/E2B](https://github.com/e2b-dev/E2B) | Not archived in API snapshot | 12,985 | 965 | Python | Apache-2.0 | @e2b/cli@2.13.3 | 2026-07-15 |
+| [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | Not archived in API snapshot | 12,134 | 2,036 | Python | MIT | python-1.11.0 | 2026-07-15 |
+| [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | Not archived in API snapshot | 10,573 | 986 | Python | NOASSERTION | arize-phoenix-v18.0.0 | 2026-07-15 |
+| [modelcontextprotocol/specification](https://github.com/modelcontextprotocol/modelcontextprotocol) | Not archived in API snapshot | 8,600 | 1,650 | TypeScript | NOASSERTION | 2025-11-25 | 2026-07-15 |
+| [AgentWrapper/agent-orchestrator](https://github.com/AgentWrapper/agent-orchestrator) | Not archived in API snapshot | 8,266 | 1,185 | Go | Apache-2.0 | v0.10.3 | 2026-07-15 |
+| [anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) | Not archived in API snapshot | 7,637 | 1,178 | Python | MIT | v0.2.119 | 2026-07-15 |
+| [kyegomez/swarms](https://github.com/kyegomez/swarms) | Not archived in API snapshot | 6,943 | 959 | Python | Apache-2.0 | 6.8.1 | 2026-07-13 |
+| [microsoft/TaskWeaver](https://github.com/microsoft/TaskWeaver) | Archived | 6,173 | 782 | Python | MIT | v0.0.1 | 2026-03-23 |
+| [SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) | Not archived in API snapshot | 5,806 | 805 | Python | MIT | v2.4.5 | 2026-07-14 |
+| [ag2ai/ag2](https://github.com/ag2ai/ag2) | Not archived in API snapshot | 4,774 | 673 | Python | Apache-2.0 | v1.0.0b0 | 2026-07-14 |
+| [VRSEN/agency-swarm](https://github.com/VRSEN/agency-swarm) | Not archived in API snapshot | 4,481 | 1,055 | Python | MIT | v1.10.3 | 2026-07-14 |
+| [restatedev/restate](https://github.com/restatedev/restate) | Not archived in API snapshot | 4,168 | 183 | Rust | NOASSERTION | v1.7.2 | 2026-07-15 |
+| [Kocoro-lab/Shannon](https://github.com/Kocoro-lab/Shannon) | Not archived in API snapshot | 2,106 | 335 | Go | MIT | v0.5.1 | 2026-06-08 |
+| [docker/mcp-gateway](https://github.com/docker/mcp-gateway) | Not archived in API snapshot | 1,486 | 248 | Go | MIT | — | 2026-07-09 |
+| [dbos-inc/dbos-transact-py](https://github.com/dbos-inc/dbos-transact-py) | Not archived in API snapshot | 1,476 | 80 | Python | MIT | 2.27.0 | 2026-07-15 |
+| [jayminwest/overstory](https://github.com/jayminwest/overstory) | Archived | 1,332 | 211 | TypeScript | MIT | v0.11.0 | 2026-05-28 |
+| [strongdm/attractor](https://github.com/strongdm/attractor) | Not archived in API snapshot | 1,242 | 193 | — | Apache-2.0 | — | 2026-03-17 |
+| [temporalio/sdk-python](https://github.com/temporalio/sdk-python) | Not archived in API snapshot | 1,132 | 205 | Python | MIT | 1.30.0 | 2026-07-15 |
+| [patoles/agent-flow](https://github.com/patoles/agent-flow) | Not archived in API snapshot | 1,072 | 117 | TypeScript | Apache-2.0 | v0.9.1 | 2026-07-11 |
+| [Factory-AI/factory](https://github.com/Factory-AI/factory) | Not archived in API snapshot | 1,027 | 82 | — | — | — | 2026-07-15 |
+| [OpenHands/software-agent-sdk](https://github.com/OpenHands/software-agent-sdk) | Not archived in API snapshot | 901 | 351 | Python | MIT | v1.36.1 | 2026-07-15 |
+| [jayminwest/warren](https://github.com/jayminwest/warren) | Not archived in API snapshot | 119 | 39 | TypeScript | MIT | v0.9.10 | 2026-07-14 |
 
 ## YouTube videos (23)
 
@@ -2831,9 +3178,9 @@ Official metadata, descriptions, and chapter lists were inspected. Transcript re
 
 ## Machine-readable evidence
 
-- `sources/source_inventory.csv` — normalized register of all 73 GitHub/YouTube source records.
+- `sources/source_inventory.csv` — normalized register of all 80 GitHub/YouTube source records.
 - `sources/github-canonical-metadata.json` — live GitHub API snapshot.
-- `sources/readmes/` — downloaded README evidence for the 50 repositories.
+- `sources/readmes/` — downloaded README evidence for the repository inventory.
 - `sources/youtube-canonical-metadata.json` — video metadata, descriptions, and chapters.
 - `sources/project_assessments_enriched.json` — qualitative assessment records used by the interactive matrix.
 
