@@ -1,0 +1,393 @@
+[
+  {
+    "id": "Wq45rvPGNHs",
+    "title": "Introducing ChatGPT Work, powered by Codex and GPT-5.6",
+    "channel": "OpenAI",
+    "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+    "upload_date": "20260709",
+    "timestamp": 1783621062,
+    "duration": 2108,
+    "webpage_url": "https://www.youtube.com/watch?v=Wq45rvPGNHs",
+    "description": "Andrew Ambrosino, Jessica Liang, Ed Bayes, Lauren Gordon, Tejal Patwardhan, and Katy Shi with host Thibault Sottiaux introduce and demo the new ChatGPT and GPT-5.6.\n\nhttps://openai.com/chatgpt-work/",
+    "view_count": 367890,
+    "like_count": null,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Wq45rvPGNHs! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "-MPGU2a67Ls",
+    "title": "Meet GPT-5.6",
+    "channel": "OpenAI",
+    "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+    "upload_date": "20260709",
+    "timestamp": 1783619726,
+    "duration": 119,
+    "webpage_url": "https://www.youtube.com/watch?v=-MPGU2a67Ls",
+    "description": "Watch GPT-5.6 build a playable, celestial-themed card game in Codex from a short, open-ended prompt.\n\nIn this demo, GPT-5.6 designs the core mechanics, generates custom artwork, adds levels and a soundtrack, tests the gameplay, and keeps improving the build. Along the way, see how programmatic tool calling, Max Reasoning, and subagents help it take on longer-running work - using a sandbox to process tool results, split work in parallel, and bring everything back into one polished game.\n\nCheck out the game here: https://asterism.openai.chatgpt.site/\n\nChapters\n00:00 Introducing GPT-5.6\n00:17 Building a game in Codex\n00:52 Programmatic tool calling\n01:07 Reasoning and subagents\n01:35 GPT-5.6 in the API",
+    "view_count": 120620,
+    "like_count": 2611,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=-MPGU2a67Ls! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "htM02KMNZnk",
+    "title": "WF2026: Software Factories & Keynotes ft. Microsoft, OpenAI, OpenClaw, Z.ai (GLM), MiniMax, HF",
+    "channel": "AI Engineer",
+    "channel_url": "https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA",
+    "upload_date": "20260701",
+    "timestamp": 1782867348,
+    "duration": 31011,
+    "webpage_url": "https://www.youtube.com/watch?v=htM02KMNZnk",
+    "description": "Live from San Francisco, AI Engineer World\u2019s Fair 2026 brings the main stage to viewers online for Day 1 of session programming.\n\nWatch live for keynote sessions, main-stage programming, and highlights from one of the biggest gatherings in AI engineering. Follow along with AI Engineer as we stream the opening day of World\u2019s Fair 2026.\n\nEvent: AI Engineer World\u2019s Fair 2026\nDate: Tuesday, June 30, 2026\nVenue: Moscone West, San Francisco\nSchedule highlights:\n\u2022 90m Keynotes: 9:00 AM\u201310:30 AM PT\n\u2022 Main programming: 10:45 AM\u201312:25 PM PT\n\u2022 Main programming: 1:30 PM\u20134:05 PM PT\n\u2022 60m Keynotes: 4:30 PM\u20135:30 PM PT\n\nLearn more about the event:\nhttps://ai.engineer/worldsfair/2026\n\nSubscribe for more AI Engineer talks, livestreams, and event coverage.",
+    "view_count": 58518,
+    "like_count": 476,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=htM02KMNZnk! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "7FjVoGD3K-Y",
+    "title": "From prompts to production: Startup multi-agent workflows",
+    "channel": "Google Cloud Tech",
+    "channel_url": "https://www.youtube.com/channel/UCJS9pqu9BzkAMNTmzNMNhvg",
+    "upload_date": "20260625",
+    "timestamp": 1782404779,
+    "duration": 2156,
+    "webpage_url": "https://www.youtube.com/watch?v=7FjVoGD3K-Y",
+    "description": "Autonomous multi-agent systems are speeding up how startups build and scale. In this session, founders will share how they use frameworks like Agent Development Kit, Agent2Agent, and Model Context Protocol to orchestrate complex workflows, prototype faster, and deliver reliable next-gen AI solutions.\n\nWatch more Google Cloud Next 2026 Sessions \u2192 https://goo.gle/gcloud-next-2026\nSubscribe to Google Cloud Tech \u2192 https://goo.gle/GoogleCloudTech\n\nSpeakers: Jamie de Guerre, Akash Sharma, George Kichukov, Maxim Fateev\n\nBRK2-164\n#GoogleCloudNext",
+    "view_count": 288,
+    "like_count": 6,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=7FjVoGD3K-Y! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "Y9Wz2PV404E",
+    "title": "Introducing Claude Fable 5",
+    "channel": "Anthropic",
+    "channel_url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "upload_date": "20260609",
+    "timestamp": 1781024405,
+    "duration": 113,
+    "webpage_url": "https://www.youtube.com/watch?v=Y9Wz2PV404E",
+    "description": "Claude Fable 5 is our most capable model yet, now generally available. It\u2019s a Mythos-class model with safeguards that let us share it broadly without compromising on safety.\n\nIt can stay with complex tasks and hard problems for days, handling ambitious work across coding, research, analysis, finance, law, and beyond. \n\nLearn more: https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "view_count": 763602,
+    "like_count": 23638,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=Y9Wz2PV404E! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "0Z0GUDakR_A",
+    "title": "Intro to multi-agent systems with ADK",
+    "channel": "Google Cloud Tech",
+    "channel_url": "https://www.youtube.com/channel/UCJS9pqu9BzkAMNTmzNMNhvg",
+    "upload_date": "20260608",
+    "timestamp": 1780945205,
+    "duration": 712,
+    "webpage_url": "https://www.youtube.com/watch?v=0Z0GUDakR_A",
+    "description": "Build today. \u2192 https://goo.gle/-ai-studio\n\nGet started with the Agent Development Kit (ADK), a Google framework that simplifies the building and testing of agents. In this tutorial, we walk through creating your first agent, equipping it with custom tools like real time date retrieval and Google Search, and using the built-in web interface for easy debugging. Watch along and learn how to build a powerful multi-agent system that can reduce hallucinations and ensure data accuracy.\n\nSpeaker: Greg Baugues\nProducts Mentioned: Agent Development Kit",
+    "view_count": 13724,
+    "like_count": 463,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=0Z0GUDakR_A! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "ow1we5PzK-o",
+    "title": "The Multi-Agent Architecture That Actually Ships \u2014 Luke Alvoeiro, Factory",
+    "channel": "AI Engineer",
+    "channel_url": "https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA",
+    "upload_date": "20260506",
+    "timestamp": 1778079606,
+    "duration": 1110,
+    "webpage_url": "https://www.youtube.com/watch?v=ow1we5PzK-o",
+    "description": "Everyone's building multi-agent systems, but nobody agrees on how. This talk proposes a taxonomy of five frontier multi-agent strategies and shows what happens when you compose them into a single architecture. Drawing from production data at Factory, we walk through a three-role system (orchestrator, workers, validators) that uses validation contracts, structured agent handoffs, and adversarial verification. We cover the case for serial over parallel execution, why model selection per role is a compounding advantage, and how to design systems that get better with each model generation instead of being made obsolete by them.\n\nSpeaker info:\n- https://github.com/lukealvoeiro\n- https://www.linkedin.com/in/lukealvoeiro\n\nTimestamp:\n0:00 Introduction to multi-agent systems and the bottleneck of human attention\n1:50 Taxonomy of five frontier multi-agent frameworks\n4:04 Introducing 'Missions': The three-role architecture (Orchestrator, Workers, Validators)\n6:34 The importance of validation contracts for consistent quality\n8:09 Maintaining long-term context through structured handoffs\n9:17 The case for serial execution over parallel execution\n10:30 Mission control: Monitoring agent progress\n11:22 Strategic model selection per role ('Droid whispering')\n13:06 Production data analysis: Building a Slack clone\n14:34 Designing systems that improve with each model generation\n15:51 Conclusion: The shifting economics of software engineering",
+    "view_count": 187992,
+    "like_count": 4070,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ow1we5PzK-o! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "96jN2OCOfLs",
+    "title": "Andrej Karpathy: From Vibe Coding to Agentic Engineering w/ Stephanie Zhan",
+    "channel": "Sequoia Capital",
+    "channel_url": "https://www.youtube.com/channel/UCWrF0oN6unbXrWsTN7RctTw",
+    "upload_date": "20260429",
+    "timestamp": 1777476078,
+    "duration": 1789,
+    "webpage_url": "https://www.youtube.com/watch?v=96jN2OCOfLs",
+    "description": "Andrej Karpathy (co-founder of OpenAI, former head of AI at Tesla, and now founder of Eureka Labs) talks with Sequoia partner Stephanie Zhan at AI Ascent 2026 about what's changed in the year since he coined \"vibe coding.\" He explains why he's never felt more behind as a programmer, why agentic engineering is the more serious discipline taking shape on top of vibe coding, and why we should think of LLMs not as animals but as ghosts: jagged, statistical, summoned entities that require a new kind of taste and judgment to direct. He also touches on Software 3.0, the limits of verifiability, and why you can outsource your thinking but never your understanding.\n\n00:00 Introduction\n00:44 Feeling Behind as a Coder\n02:28 Software 3.0 Explained\n03:44 Agents as the Installer\n04:49 Menu Gen vs Raw Prompts\n07:37 What\u2019s Obvious by 2026\n09:41 Verifiability and Jagged Skills\n13:39 Founder Advice and Automation\n15:46 From Vibe Coding to Agent Engineering\n25:17 Agents Everywhere and Learning",
+    "view_count": 1406647,
+    "like_count": 28721,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=96jN2OCOfLs! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "-QFHIoCo-Ko",
+    "title": "Full Walkthrough: Workflow for AI Coding \u2014 Matt Pocock",
+    "channel": "AI Engineer",
+    "channel_url": "https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA",
+    "upload_date": "20260424",
+    "timestamp": 1777043738,
+    "duration": 5790,
+    "webpage_url": "https://www.youtube.com/watch?v=-QFHIoCo-Ko",
+    "description": "Matt will be back on stage at the World's Fair next week! see https://ai.engineer/wf and use YOUTUBEPROMO for new tickets only. Join 6000 AI engineers at the \"Superbowl of AI\"!\n\n---\n\nA hands-on workshop covering the full lifecycle of AI-assisted development, from turning ambiguous requirements into agent-ready plans to running autonomous coding agents that ship production features.\n\nYou'll learn to stress-test vague briefs into structured PRDs, slice work into thin \"tracer bullet\" vertical slices, and run an AI agent with TDD. You'll watch it select tasks, write tests, implement code, and commit. You'll then refine your prompts based on where it struggles, graduate to fully autonomous (AFK) runs, and learn to design codebases that maximize agent effectiveness.\n\nYou'll walk away knowing how to:\n\n- Turn ambiguous requirements into agent-ready issues\n- Slice work into vertical tracer bullets an agent can grab independently\n- Run AI agents human-in-the-loop and autonomously with TDD\n- Design codebase architectures that AI agents love to work in\n\nFor: Engineers ready to move beyond chat-based AI assistance and build a real workflow for shipping features with autonomous coding agents.\n\nSpeaker info:\n- https://x.com/mattpocockuk\n- https://www.linkedin.com/in/mapocock/\n- https://youtube.com/@mattpocockuk\n\nTimestamps:\n00:00:00 - Introduction\n00:00:14 - The Thesis of AI Engineering\n00:04:20 - Phase 1: Research & Prototyping\n00:12:45 - Phase 2: The Grill Session\n00:22:10 - Phase 3: Writing the PRD\n00:35:50 - Phase 4: Slicing Work into Issues\n00:48:15 - Phase 5: Implementation with AI Agents\n01:05:30 - Phase 6: Human-in-the-Loop Review\n01:18:45 - Phase 7: Deployment & Monitoring\n01:28:10 - Designing Codebases for AI Effectiveness\n01:34:06 - Final Takeaways & Summary",
+    "view_count": 1187452,
+    "like_count": 23881,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=-QFHIoCo-Ko! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "y60vYnBAvBI",
+    "title": "Stop Shipping Slop: The Future of AI Code Is Quality",
+    "channel": "OpenHands",
+    "channel_url": "https://www.youtube.com/channel/UCHWq8J_nvQqugBTH19ILCEA",
+    "upload_date": "20260331",
+    "timestamp": 1774987931,
+    "duration": 3422,
+    "webpage_url": "https://www.youtube.com/watch?v=y60vYnBAvBI",
+    "description": "AI can now generate large amounts of code quickly. The harder problem is making sure that code actually works\u2014and continues to work as systems evolve.\n\nThis webinar focuses on what changes when you move from code generation to code quality. It examines why traditional ideas like \u201cmove fast and break things\u201d don\u2019t hold up well in an AI-assisted workflow, and what practices are becoming more important as a result.\n\nA central theme is that quality is not separate from productivity. If software doesn\u2019t behave correctly or can\u2019t be safely extended, it slows everything down\u2014regardless of how quickly it was produced.\n\nThe session walks through practical approaches for working with coding agents, including how to structure prompts, design feedback loops, and apply testing strategies that lead to more reliable outcomes. It also covers architectural patterns that make systems easier to validate and maintain over time.\n\nOne key takeaway\ud83d\udc49 Tell your agent how to test.\n\nPresentation:\nhttps://raw.githubusercontent.com/raymyers/Talks/main/Slides/Anti-Slop-High-Quality-Agentic-Coding-Ray-Myers-March-2026.pdf\n\nLearn more / get involved:\n\ud83d\udc49 https://openhands.dev/contact\n\ud83d\udcac https://openhands.dev/joinslack\n\nChapters:\n00:00 Intro: Why Software Quality Matters More Than Ever\n00:50 The \u201cBlue Screen of Death\u201d and the Cost of Broken Software\n02:30 The Problem with \u201cMove Fast and Break Things\u201d\n04:00 Why Quality = Productivity (Not a Tradeoff)\n05:00 AI Has Solved Quantity\u2014Now What?\n06:30 The Rise of AI-Generated \u201cSlop\u201d\n08:00 Continuous Delivery as a Quality Engine\n09:30 How Experts Are Actually Using AI in Development\n11:30 The Key Insight: Tell Your Agent How to Test\n13:30 Example: Building a Real App with Agents\n17:30 Prompting for Testing and Validation\n22:00 Live Demo: Planning a Real-World App\n24:30 Shift Left & Backpressure Explained\n27:00 The \u201cOctopus Problem\u201d (Why Code Becomes Untestable)\n29:00 Designing Pipelines Instead of Spaghetti Systems\n30:00 Hexagonal Architecture for Testability\n31:30 Advanced Techniques: Formal Specs & Mutation Testing\n34:30 Applying Design-Time Validation\n35:00 Reviewing the Generated Architecture\n40:00 From Plan to Implementation\n44:30 Measuring Agent Impact Over Time (EvoClaw)\n45:00 OpenHands Pilot Program Overview\n46:00 Q&A: Architecture, Testing, and AI Workflows\n52:00 TDD, SDKs, and Agent Behavior Differences",
+    "view_count": 935,
+    "like_count": 29,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=y60vYnBAvBI! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "J5KTpq7hVn4",
+    "title": "Multi-agent workflows in VS Code",
+    "channel": "Visual Studio Code",
+    "channel_url": "https://www.youtube.com/channel/UCs5Y5_7XK8HLDX0SLNwkd3w",
+    "upload_date": "20260318",
+    "timestamp": 1773851092,
+    "duration": 308,
+    "webpage_url": "https://www.youtube.com/watch?v=J5KTpq7hVn4",
+    "description": "With multi-agent support in VS Code, you can work on multiple tasks in parallel - no more waiting for one to finish before starting the next. In this video, we'll show you how to run agents side by side to tackle tasks like implementing color themes, adding storage functionality, and creating documentation, all at the same time.\n\n\ud83d\udd17 Links:\nAgents in VS Code: https://code.visualstudio.com/docs/copilot/agents/overview\n\n\ud83d\udd0e Chapters:\n0:00 Intro\n0:08 Project overview\n1:00 Working with multiple agent sessions\n3:11 Results and tips\n5:00 Outro\n\n\ud83c\udf99\ufe0f Featuring: Kayla Cinnamon (@cinnamon_msft)\n\n\ud83d\udcf2 Follow VS Code:\n* X: https://x.com/code\n* Bluesky: https://bsky.app/profile/vscode.dev\n* LinkedIn: https://aka.ms/VSCode/LinkedIn\n* GitHub: https://github.com/microsoft/vscode\n\n#vscode #agents",
+    "view_count": 95904,
+    "like_count": 1155,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=J5KTpq7hVn4! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "mViFYTwWvcM",
+    "title": "Spec-Driven Development: AI Assisted Coding Explained",
+    "channel": "IBM Technology",
+    "channel_url": "https://www.youtube.com/channel/UCKWaEZ-_VweaEx1j62do_vQ",
+    "upload_date": "20260228",
+    "timestamp": 1772280090,
+    "duration": 539,
+    "webpage_url": "https://www.youtube.com/watch?v=mViFYTwWvcM",
+    "description": "Learn more about AI Code-Generation Software here \u2192 https://ibm.biz/BdpBwX\n\nIs AI-assisted coding the future? \ud83e\udd14 Cedric Clyburn explores spec-driven development, a game-changing approach that combines LLMs with software development best practices. Learn how it differs from vibe coding, integrates SDLC principles, and improves coding workflows with requirements-driven precision. \ud83d\ude80\n\nAI news moves fast. Sign up for a monthly newsletter for AI updates from IBM \u2192 https://ibm.biz/BdpBwH\n\n#aicoding #llms #aiassisted",
+    "view_count": 364752,
+    "like_count": 10800,
+    "transcript": {
+      "available": false,
+      "error": "Transcript not requested in supplementary metadata verification"
+    }
+  },
+  {
+    "id": "9ohXlkbXiM4",
+    "title": "Multitasking with the Codex app",
+    "channel": "OpenAI",
+    "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+    "upload_date": "20260206",
+    "timestamp": 1770419332,
+    "duration": 195,
+    "webpage_url": "https://www.youtube.com/watch?v=9ohXlkbXiM4",
+    "description": "Joey demonstrates multitasking with Codex worktrees: delegate a drag-and-drop feature in one worktree while continuing local work, then review and apply both PRs.\n\nTakeaways:\n- Worktrees let you delegate tasks and keep moving in parallel.\n- Keep local momentum while Codex works in the background.\n- Use quick questions and comments to correct issues mid-flight.\n- The mindset shift is from line-by-line edits to architecture and flow control.\n\nParallel workflows turn waiting time into progress.\n\nChapters:\n00:00 Work trees enable parallelism\n00:20 Example feature: reorder pinned tasks\n00:33 Kick off drag-and-drop in a work tree\n00:52 Keep working locally while Codex runs\n01:27 Spot a bug: the branch is created twice\n01:53 Provide Figma context and check other PRs\n02:06 Multiple PRs finish in parallel\n02:23 Apply the drag-and-drop changes\n02:40 Review the result\n02:47 Mindset shift: architecture over individual lines\n03:04 Context switching and good stopping points",
+    "view_count": 53600,
+    "like_count": 995,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=9ohXlkbXiM4! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "HFM3se4lNiw",
+    "title": "Introducing the Codex app",
+    "channel": "OpenAI",
+    "channel_url": "https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A",
+    "upload_date": "20260202",
+    "timestamp": 1770070618,
+    "duration": 261,
+    "webpage_url": "https://www.youtube.com/watch?v=HFM3se4lNiw",
+    "description": "The Codex app is a powerful command center for building with agents.\n\n\u2022 Multitask effortlessly: Work with multiple agents in parallel and keep agent changes isolated with worktrees\n\u2022 Create & use skills: package your tools + conventions into reusable capabilities\n\u2022 Set up automations: delegate repetitive work to Codex with  scheduled workflows in the background\n\nDownload for macOS here - https://openai.com/codex\n\nWindows support coming soon.",
+    "view_count": 457217,
+    "like_count": 10098,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=HFM3se4lNiw! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "j_l-9uNX2SA",
+    "title": "Architecting multi-agent systems",
+    "channel": "Google Cloud Tech",
+    "channel_url": "https://www.youtube.com/channel/UCJS9pqu9BzkAMNTmzNMNhvg",
+    "upload_date": "20260106",
+    "timestamp": 1767729645,
+    "duration": 200,
+    "webpage_url": "https://www.youtube.com/watch?v=j_l-9uNX2SA",
+    "description": "Get the code \u2192https://goo.gle/4p63Iqm \nAgent Development Kit (ADK) \u2192https://goo.gle/4j2EUOx\n\nTired of building AI features that work great locally but collapse when you try to integrate them into your production backend? Time to stop building a single, stressed out monolith agent and hire a specialized squad. \n\nJoin Amit Maraj as he breaks down how Google's Agent Development Kit (ADK) and Agent2Agent Protocol (A2A) to build complex features with loop agents, sequential agents, and judges that communicate seamlessly over web standards, turning any AI logic into reliable, connectable components.\n\nMore resources: \nAgent-to-Agent Protocol (A2A) \u2192https://goo.gle/4plOZrH \nGoogle Cloud Run \u2192https://goo.gle/3N6Cu5w \nGemini 3 models \u2192https://goo.gle/3Y07kiL\n\nSubscribe to Google Cloud Tech \u2192 https://goo.gle/GoogleCloudTech\n\n#AIAgents #GoogleCloud\n\nSpeaker: Amit Maraj \nProducts Mentioned: Agent Development Kit, Agent2Agent Protocol",
+    "view_count": 51486,
+    "like_count": 1492,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=j_l-9uNX2SA! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "sWH0T4Zez6I",
+    "title": "Multi Agent Systems Explained: How AI Agents & LLMs Work Together",
+    "channel": "IBM Technology",
+    "channel_url": "https://www.youtube.com/channel/UCKWaEZ-_VweaEx1j62do_vQ",
+    "upload_date": "20251215",
+    "timestamp": 1765800114,
+    "duration": 477,
+    "webpage_url": "https://www.youtube.com/watch?v=sWH0T4Zez6I",
+    "description": "Ready to become a certified watsonx AI Assistant Engineer? Register now and use code IBMTechYT20 for 20% off of your exam \u2192 https://ibm.biz/BdbhXE\n\nLearn more about Multi-Agent systems here \u2192 https://ibm.biz/BdbhXX\n\nWhat happens when AI agents team up? \u2699\ufe0f Anna Gutowska explores multi\u2011agent systems powered by LLMs and machine learning to show how cooperation leads to smarter, scalable AI. Discover how collective agents learn, adapt, and solve complex problems together.\n\nAI news moves fast. Sign up for a monthly newsletter for AI updates from IBM \u2192 https://ibm.biz/BdbhXH\n\n#multiagentsystems #aiagents #llm #machinelearning",
+    "view_count": 73268,
+    "like_count": 2086,
+    "transcript": {
+      "available": false,
+      "error": "Transcript not requested in supplementary metadata verification"
+    }
+  },
+  {
+    "id": "ob-TOPfQmbk",
+    "title": "Build apps & agents that scale with VS Code, GitHub Copilot, and Agent Framework",
+    "channel": "GitHub",
+    "channel_url": "https://www.youtube.com/channel/UC7c3Kb6jYCRj4JOHHZTxKsQ",
+    "upload_date": "20251105",
+    "timestamp": 1762354899,
+    "duration": 1870,
+    "webpage_url": "https://www.youtube.com/watch?v=ob-TOPfQmbk",
+    "description": "In this demo-driven session from GitHub Universe 2025, see how VS Code and the AI Toolkit turn GitHub Copilot into your AI workbench\u2014where chat, tools, and AI agents adapt to your flow. We\u2019ll use Spec Kit to go from spec to working code, then build multi\u2011agent workflows with the open\u2011source Agent Framework and deploy to Azure AI Foundry with observability, tracing, and safety built in. From first commit to production, you'll learn patterns to ship secure, scalable intelligent apps and multi\u2011agent workflows.\n\nSpeakers:\nAmanda Silver, CVP, Apps & Agents + 1ES GM, Microsoft (Speaker)\nRong Lu, Principal Manager, Microsoft (Speaker)\nShayne Boyer, Principal Program Manager, Microsoft (Speaker)\n\n\u2014 CHAPTERS \u2014 \n\n00:00 Welcome: Building an intelligent app from scratch \n02:27 Demo: Building an app with spec-driven development using Spec Kit\n09:44 Adding intelligence: How to build and automate AI agents \n10:44 Demo: Building and orchestrating agents with the AI toolkit\n20:09 Solving operations: Managing live site incidents with AI\n22:00 Demo: The Azure SRE agent automates incident response\n29:15 Conclusion: The shift to developers as orchestrators\n\n#AI #GitHubUniverse #GitHub\n\nWatch more videos from GitHub Universe 2025: https://www.youtube.com/watch?v=P6Va0_KILi4&list=PL0lo9MOBetEFKNlPHNouEmVeYeyoyGTXC\n\nStay up-to-date on all things GitHub by subscribing and following us at:\nYouTube: http://bit.ly/subgithub\nBlog: https://github.blog\nX: https://twitter.com/github\nLinkedIn: https://linkedin.com/company/github\nInstagram: https://www.instagram.com/github\nTikTok: https://www.tiktok.com/@github\nFacebook: https://www.facebook.com/GitHub/\n\nAbout GitHub:\nIt\u2019s where over 100 million developers create, share, and ship the best code possible. It\u2019s a place for anyone, from anywhere, to build anything\u2014it\u2019s where the world builds software. https://github.com",
+    "view_count": 23805,
+    "like_count": 430,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=ob-TOPfQmbk! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "rTuU8FUlIvY",
+    "title": "Terminal-Bench: Pushing Claude Code, OpenAI Codex, Factory Droid, et al to the limits",
+    "channel": "Latent Space",
+    "channel_url": "https://www.youtube.com/channel/UCxBcwypKK-W3GHd_RZ9FZrQ",
+    "upload_date": "20251018",
+    "timestamp": 1760806871,
+    "duration": 2127,
+    "webpage_url": "https://www.youtube.com/watch?v=rTuU8FUlIvY",
+    "description": "We are joined by *Alex Shaw* and *Mike Merrill,* the creators of Terminal-Bench (https://www.tbench.ai/leaderboard). It is a coding agent benchmark that seemingly came out of nowhere to become the industry standard, adopted by all major frontier labs including Anthropic, OpenAI, and leading agent companies. They explain why they bet on terminal-based interaction over GUI computer use and how Nicholas Carlini at Anthropic became an early champion who helped get it featured prominently in Claude's model card. We also talked about the minimal agent \"Terminus\" designed to isolate model capabilities from agent optimizations.\n00:00:00 Introduction and Terminal Bench Origins\n00:03:57 The Anthropic Surprise and Industry Adoption\n00:06:14 Terminal vs GUI: The Design Philosophy\n00:07:53 Task Design and Benchmark Diversity\n00:10:41 Example Deep Dive: Train FastText Task\n00:15:50 Building a Meta-Benchmark Framework\n00:21:03 Terminus Agent: Separating Model from Harness\n00:25:34 The Future of Agent Evaluation\n00:26:51 Roadmap: Cloud Hosting and Framework Evolution\n00:29:18 Beyond Accuracy: Multi-Dimensional Evaluation",
+    "view_count": 3796,
+    "like_count": 74,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=rTuU8FUlIvY! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "onVn-lnHZ9s",
+    "title": "Demo: end-to-end agentic development with GitHub Copilot",
+    "channel": "GitHub",
+    "channel_url": "https://www.youtube.com/channel/UC7c3Kb6jYCRj4JOHHZTxKsQ",
+    "upload_date": "20250826",
+    "timestamp": 1756216889,
+    "duration": 320,
+    "webpage_url": "https://www.youtube.com/watch?v=onVn-lnHZ9s",
+    "description": "Your development environment is only a couple of clicks away, requiring no local installation. GitHub Copilot coding agent does more than just suggest code - it helps you triage issues, debug and run tests, and even acts as a peer developer, building code from issues you assign.\n\nSee how GitHub Copilot keeps developers focused on building! \u26a1\n\n#GitHubCopilot #CodingAgent #CopilotCodingAgent\n\n\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac  TIMESTAMPS \u231a  \u25ac\u25ac\u25ac\u25ac\u25ac\u25ac \n\n00:00 Setting Up Environments\n00:32 Prioritizing Work\n01:20 Generating Code\n02:06 Agent Mode in Action\n02:49 Fixing Tests and Dependencies\n03:09 Using Instruction Files\n03:45 Writing Commits and Pull Requests\n04:33 Reviewing Copilot\u2019s Work\n\nStay up-to-date on all things GitHub by connecting with us:\n\nYouTube: https://gh.io/subgithub\nBlog: https://github.blog\nX: https://twitter.com/github\nLinkedIn: https://linkedin.com/company/github\nInsider newsletter: https://resources.github.com/newsletter/\nInstagram: https://www.instagram.com/github\nTikTok: https://www.tiktok.com/@github\n\nAbout GitHub\nIt\u2019s where over 100 million developers create, share, and ship the best code possible. It\u2019s a place for anyone, from anywhere, to build anything\u2014it\u2019s where the world builds software. https://github.com",
+    "view_count": 73330,
+    "like_count": 574,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=onVn-lnHZ9s! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "gv0WHhKelSE",
+    "title": "Claude Code best practices | Code w/ Claude",
+    "channel": "Anthropic",
+    "channel_url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "upload_date": "20250731",
+    "timestamp": 1753986064,
+    "duration": 1553,
+    "webpage_url": "https://www.youtube.com/watch?v=gv0WHhKelSE",
+    "description": "Presented at Code w/ Claude by @anthropic-ai on May 22, 2025 in San Francisco, CA, USA.\n\nSpeakers:\nCal Rueb, Member of Technical Staff at @anthropic-ai",
+    "view_count": 528381,
+    "like_count": 9492,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=gv0WHhKelSE! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "UoxjPQ2dvK4",
+    "title": "What will software development look like in 2026?",
+    "channel": "OpenHands",
+    "channel_url": "https://www.youtube.com/channel/UCHWq8J_nvQqugBTH19ILCEA",
+    "upload_date": "20250630",
+    "timestamp": 1751294386,
+    "duration": 2568,
+    "webpage_url": "https://www.youtube.com/watch?v=UoxjPQ2dvK4",
+    "description": "In this video, we give some thoughts about what software development might look like 6 months from now, with an example of commanding multiple agents to perform many related tasks at once.\n\nWe give an example of building a development tool (https://repo-monitor.vercel.app/) in about 30 minutes of work using OpenHands (https://docs.all-hands.dev/) on the OpenHands cloud (https://app.all-hands.dev/).\n\nSome key points are below:\n\n00:10: Intro - how is software engineering changing?\n01:55: Software development starts in Github, not the IDE\n02:30: Creating a first issue through voice input\n03:05: Connecting agents to your repo\n04:00: Agents assess task difficulty and help you provide feedback\n04:40: Don't watch your agents work! Set up a plan for the future\n06:20: On the importance of automatic testing\n09:10: Checking in on the agent and reviewing/merging its code\n10:15: Launching 4 agents in parallel on 4 different tasks\n12:40: Doing some more planning and launching a 5th agent\n14:45: Reviewing 3 incoming pull requests\n15:15: Getting the agent to check and revise its work\n16:40: Adding repo-level rules to modify agent behavior\n19:50: Fixing merge conflicts from agents working in parallel\n\u2026: Heads-down with the agents\n27:05: The agent matched the site style!\n30:30: Coffee break\n34:35: Manual testing and QA is important\n38:10: We're done after one final check!\n39:15: What skills are needed for agentic development? Taste, communication, code-reading, and multi-tasking",
+    "view_count": 2945,
+    "like_count": 91,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=UoxjPQ2dvK4! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "1GVBRhDI5No",
+    "title": "How the GitHub Copilot coding agent works | GitHub Checkout",
+    "channel": "GitHub",
+    "channel_url": "https://www.youtube.com/channel/UC7c3Kb6jYCRj4JOHHZTxKsQ",
+    "upload_date": "20250530",
+    "timestamp": 1748631442,
+    "duration": 418,
+    "webpage_url": "https://www.youtube.com/watch?v=1GVBRhDI5No",
+    "description": "Join us on GitHub Checkout as Tim Rogers demonstrates the capabilities of the GitHub Copilot coding agent. See how it goes beyond suggestions to automate tedious parts of the development lifecycle. Andrea and Tim explain how developers can leverage the agent to reduce boring work and focus more energy on creative and challenging tasks.\n\n\u2014 CHAPTERS \u2014 \n\n00:00 Intro to GitHub Copilot Coding Agent\n00:37 Assigning multiple issues to Copilot\n01:25 Reviewing draft pull requests created by Copilot\n02:36 Monitoring agent activity in GitHub\n03:09 Using MCP to fetch external context\n04:13 Triggering tasks from VS Code using Copilot Chat\n05:37 Example use case: Improving test coverage\n05:58 Availability and future access plans\n\n\nStay up-to-date on all things GitHub by subscribing and following us at:\nYouTube: http://bit.ly/subgithub\nBlog: https://github.blog\nX: https://twitter.com/github\nLinkedIn: https://linkedin.com/company/github\nInstagram: https://www.instagram.com/github\nTikTok: https://www.tiktok.com/@github\nFacebook: https://www.facebook.com/GitHub/\n\nAbout GitHub:\nIt\u2019s where over 100 million developers create, share, and ship the best code possible. It\u2019s a place for anyone, from anywhere, to build anything\u2014it\u2019s where the world builds software. https://github.com",
+    "view_count": 64992,
+    "like_count": 723,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=1GVBRhDI5No! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  },
+  {
+    "id": "6eBSHbLKuN0",
+    "title": "Mastering Claude Code in 30 minutes",
+    "channel": "Anthropic",
+    "channel_url": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "upload_date": "20250522",
+    "timestamp": 1747956757,
+    "duration": 1687,
+    "webpage_url": "https://www.youtube.com/watch?v=6eBSHbLKuN0",
+    "description": "Learn advanced features, shortcuts, and workflows to get the most from Claude Code",
+    "view_count": 1487782,
+    "like_count": 29297,
+    "transcript": {
+      "available": false,
+      "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=6eBSHbLKuN0! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nWays to work around this are explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the informati"
+    }
+  }
+]
